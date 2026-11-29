@@ -2753,6 +2753,10 @@ MonoBehaviour:
   aimRightButton: {fileID: 1899761097503027660}
   launchButton: {fileID: 1568904602798684675}
   powerFill: {fileID: 526882502279247597}
+  powerOutline: {fileID: 3630868104405062117}
+  lowPowerColor: {r: 0.3, g: 0.83, b: 0.35, a: 1}
+  middlePowerColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  highPowerColor: {r: 1, g: 0.2, b: 0.15, a: 1}
   controlsGroup: {fileID: 8571628478557829954}
   launchSound: {fileID: 0}
 --- !u!114 &8367175233353936688
