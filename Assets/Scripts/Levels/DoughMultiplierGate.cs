@@ -6,16 +6,22 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class DoughMultiplierGate : LevelGoal
 {
-    private const int BonusLoafCount = 2;
+    [Header("Multiply")]
+    [Tooltip("How many bonus loaves this gate adds each time a loaf goes through it")]
+    [SerializeField, Min(1)] private int bonusLoafCount = 2;
+    [Tooltip("Bonus loaves from other gates can be multiplied here too. A gate never multiplies its own bonus loaves")]
+    [SerializeField] private bool canCloneClones = false;
 
     [Header("Bonus dough placement")]
-   
+
     [SerializeField, Min(0.1f)] private float spawnAhead = 0.65f;
     [SerializeField, Min(0.05f)] private float sideSpacing = 0.36f;
     [SerializeField, Min(0f)] private float outwardSpeed = 0.3f;
 
-    private readonly List<Loaf> bonusLoaves = new List<Loaf>(BonusLoafCount);
-    private Loaf pendingLoaf;
+    private readonly List<Loaf> bonusLoaves = new List<Loaf>();
+    // Loaves already multiplied by this gate this roll, including the ones it spawned
+    private readonly HashSet<Loaf> multipliedLoaves = new HashSet<Loaf>();
+    private Loaf rolledLoaf;
     private float spawnHeight;
 
     private void Awake() => GetComponent<BoxCollider>().isTrigger = true;
@@ -26,15 +32,25 @@ public class DoughMultiplierGate : LevelGoal
     private void OnTriggerStay(Collider other) => TryMultiply(other);
     private void TryMultiply(Collider other)
     {
-        Loaf loaf = pendingLoaf;
-        if (loaf == null || other.GetComponentInParent<Loaf>() != loaf)
+        // Only while a roll is going
+        if (rolledLoaf == null)
+            return;
+
+        Loaf loaf = other.GetComponentInParent<Loaf>();
+        if (loaf == null)
+            return;
+
+        // During a roll, any loaf other than the bowled one is a bonus loaf
+        if (loaf != rolledLoaf && !canCloneClones)
+            return;
+
+        if (!multipliedLoaves.Add(loaf))
             return;
 
         Rigidbody originalBody = loaf.Body;
         if (originalBody == null)
             return;
 
-        pendingLoaf = null;
         spawnHeight = originalBody.position.y;
 
         Vector3 velocity = originalBody.linearVelocity;
@@ -46,12 +62,17 @@ public class DoughMultiplierGate : LevelGoal
         Vector3 right = Vector3.Cross(Vector3.up, forward);
         Vector3 spawnCenter = loaf.transform.position + forward * spawnAhead;
 
-        for (int i = 0; i < BonusLoafCount; i++)
+        for (int i = 0; i < bonusLoafCount; i++)
         {
-            Vector3 side = i == 0 ? -right : right;
+            // Spread evenly across, centred on the loaf: 2 copies sit at -1 and +1
+            float offset = (i - (bonusLoafCount - 1) * 0.5f) * 2f;
+            Vector3 side = right * offset;
             Vector3 spawnPosition = spawnCenter + side * sideSpacing;
             Loaf copy = Instantiate(loaf, spawnPosition, loaf.transform.rotation);
-            copy.gameObject.name = $"Bonus Dough {i + 1}";
+            copy.gameObject.name = $"Bonus Dough {bonusLoaves.Count + 1}";
+
+            // Mark it before it can touch the trigger, so this gate never re-clones its own copies
+            multipliedLoaves.Add(copy);
 
             Rigidbody body = copy.Body;
             if (body == null)
@@ -98,6 +119,7 @@ public class DoughMultiplierGate : LevelGoal
         }
 
         bonusLoaves.Clear();
-        pendingLoaf = nextLoaf;
+        multipliedLoaves.Clear();
+        rolledLoaf = nextLoaf;
     }
 }
