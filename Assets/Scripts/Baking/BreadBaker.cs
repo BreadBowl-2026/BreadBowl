@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine.UI;
 using BreadBowl;
 using BreadBowl.Dough;
+using BreadBowl.Bowling;
 
 public class BreadBaker : MonoBehaviour
 {
@@ -59,9 +60,6 @@ public class BreadBaker : MonoBehaviour
 
     public Mesh BakedMesh => doughMesh;
     public Material BakedMaterial => doughMaterial;
-    public float BakedDynamicFriction => dynamicFriction;
-    public float BakedStaticFriction => staticFriction;
-    public float BakedAngularDamping => angularDamping;
 
     private Transform dough;
     private Material doughMaterial;
@@ -495,6 +493,40 @@ public class BreadBaker : MonoBehaviour
         int remainingSeconds = seconds % 60;
 
         timerText.text = $"{minutes:00}:{remainingSeconds:00}";
+    }
+
+    public LoafStats CreateStats()
+    {
+        float progress = Mathf.Clamp01(elapsedTime / bakeTime);
+
+        return new LoafStats
+        {
+            DynamicFriction = dynamicFriction,
+            StaticFriction = staticFriction,
+            AngularDamping = angularDamping,
+            Rise = Average(vertexRise) * progress,
+            Lumpiness = Average(vertexLump) * progress,
+            Stickiness = Stickiness()
+        };
+    }
+
+    private float Stickiness()
+    {
+        float grip = Mathf.InverseLerp(endFriction, startFriction, dynamicFriction);
+        float drag = Mathf.InverseLerp(bakedAngularDamping, underbakedAngularDamping, angularDamping);
+        return (grip + drag) / 2f;
+    }
+
+    private static float Average(float[] values)
+    {
+        float total = 0f;
+
+        foreach (float value in values)
+        {
+            total += value;
+        }
+
+        return values.Length > 0 ? total / values.Length : 0f;
     }
 }
 

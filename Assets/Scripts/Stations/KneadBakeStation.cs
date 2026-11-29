@@ -177,9 +177,7 @@ namespace BreadBowl
                 new Material(breadBaker.BakedMaterial),
                 breadBaker.transform.lossyScale, 
                 kneadResult,
-                breadBaker.BakedDynamicFriction,
-                breadBaker.BakedStaticFriction,
-                breadBaker.BakedAngularDamping);
+                breadBaker.CreateStats());
             breadBaker.gameObject.SetActive(false);
             loafTable.Place(loaf);
 
