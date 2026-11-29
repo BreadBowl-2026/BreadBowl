@@ -17,9 +17,11 @@ namespace BreadBowl.Bowling
         [SerializeField] private float maxDepenetrationVelocity = 2f;
         [SerializeField] private float maxAngularVelocity = 200f;
         [SerializeField][Min(1)] private int maxRolls = 3;
+        [SerializeField] private LoafStats stats;
 
         public Rigidbody Body { get; private set; }
         public KneadResult Knead { get; private set; }
+        public LoafStats Stats => stats;
         public int MaxRolls => maxRolls;
         public int RollsLeft { get; private set; }
 
@@ -52,9 +54,7 @@ namespace BreadBowl.Bowling
             Material bakedMaterial, 
             Vector3 scale, 
             KneadResult knead, 
-            float dynamicFriction, 
-            float staticFriction,
-            float angularDamping
+            LoafStats bakedStats
         ){
             mesh = bakedMesh;
             material = bakedMaterial;
@@ -65,12 +65,13 @@ namespace BreadBowl.Bowling
             
             GetComponent<MeshRenderer>().sharedMaterial = material;
             transform.localScale = scale;
+            stats = bakedStats;
 
             physicsMaterial = GetComponent<MeshCollider>().material;
-            physicsMaterial.dynamicFriction = dynamicFriction;
-            physicsMaterial.staticFriction = staticFriction;
+            physicsMaterial.dynamicFriction = stats.DynamicFriction;
+            physicsMaterial.staticFriction = stats.StaticFriction;
 
-            Body.angularDamping = angularDamping;
+            Body.angularDamping = stats.AngularDamping;
         }
 
         private void OnCollisionEnter(Collision collision)
