@@ -49,7 +49,8 @@ namespace BreadBowl.Bowling
             Vector3 scale, 
             KneadResult knead, 
             float dynamicFriction, 
-            float staticFriction
+            float staticFriction,
+            float angularDamping
         ){
             mesh = bakedMesh;
             material = bakedMaterial;
@@ -64,6 +65,8 @@ namespace BreadBowl.Bowling
             physicsMaterial = GetComponent<MeshCollider>().material;
             physicsMaterial.dynamicFriction = dynamicFriction;
             physicsMaterial.staticFriction = staticFriction;
+
+            Body.angularDamping = angularDamping;
         }
 
         private void OnCollisionEnter(Collision collision)
