@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
 
 namespace BreadBowl.Bowling
 {
@@ -27,8 +28,14 @@ namespace BreadBowl.Bowling
         [Header("Launch")]
         [SerializeField] private HoldButton launchButton;
         [SerializeField] private RectTransform powerFill;
+        [SerializeField] private Outline powerOutline;
+        [SerializeField] private Color lowPowerColor = Color.green;
+        [SerializeField] private Color middlePowerColor = Color.yellow;
+        [SerializeField] private Color highPowerColor = Color.red;
         [SerializeField] private CanvasGroup controlsGroup;
         [SerializeField] private AudioClip launchSound;
+
+        private Image powerFillImage;
 
         // Keyboard controls from the Bowling map in InputSystem_Actions
         private InputAction moveAction;
@@ -38,6 +45,8 @@ namespace BreadBowl.Bowling
 
         private void Awake()
         {
+            powerFillImage = powerFill.GetComponent<Image>();
+
             if (launcher == null)
             {
                 launcher = GetComponent<BreadLauncher>();
@@ -124,7 +133,15 @@ namespace BreadBowl.Bowling
                 }
             }
 
-            powerFill.anchorMax = new Vector2(launcher.Power, powerFill.anchorMax.y);
+            float power = Mathf.Clamp01(launcher.Power);
+            powerFill.anchorMax = new Vector2(power, powerFill.anchorMax.y);
+
+            Color powerColor = power <= 0.5f
+                ? Color.Lerp(lowPowerColor, middlePowerColor, power * 2f)
+                : Color.Lerp(middlePowerColor, highPowerColor, (power - 0.5f) * 2f);
+            powerFillImage.color = powerColor;
+            powerOutline.effectColor = powerColor;
+
             controlsGroup.interactable = !launcher.HasLaunched;
         }
 
