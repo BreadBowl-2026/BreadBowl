@@ -1834,10 +1834,42 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 1101
       objectReference: {fileID: 0}
+    - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4096122467439294335, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2066917660}
+    - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4777636818624582761, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1868,7 +1900,7 @@ PrefabInstance:
       objectReference: {fileID: 2066917660}
     - target: {fileID: 6609003795485935151, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1117
+      value: 1480
       objectReference: {fileID: 0}
     - target: {fileID: 7691499464920539219, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1892,7 +1924,23 @@ PrefabInstance:
       objectReference: {fileID: 550561451}
     - target: {fileID: 8262920621163407642, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1119
+      value: 1482
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515616660445286789, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515616660445286789, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515616660445286789, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515616660445286789, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

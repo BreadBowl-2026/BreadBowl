@@ -50,6 +50,7 @@ public class BreadBaker : MonoBehaviour
     [SerializeField] private Button takeOutButton;
 
     [SerializeField] private OvenDoor ovenDoor;
+    public event System.Action Started;
     public event System.Action Finished;
 
     [Header("Audio")]
@@ -205,6 +206,7 @@ public class BreadBaker : MonoBehaviour
         AudioManager.Instance?.PlayContinuousSound(ovenTickingSound);
 
         bakingCoroutine = StartCoroutine(Bake());
+        Started?.Invoke();
     }
 
     public void ResetBake()
