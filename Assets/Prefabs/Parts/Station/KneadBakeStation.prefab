@@ -6062,7 +6062,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 32be2830408ab1c429305a0a068c2bd6, type: 3}
     - target: {fileID: 4912893661788169943, guid: fe216801b0d4e48088536b28f8079648, type: 3}
       propertyPath: underbakedAngularDamping
-      value: 8
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 4912893661788169943, guid: fe216801b0d4e48088536b28f8079648, type: 3}
       propertyPath: lumpByKnead.m_Curve.Array.data[0].time
