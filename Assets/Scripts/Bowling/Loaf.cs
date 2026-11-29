@@ -16,9 +16,12 @@ namespace BreadBowl.Bowling
 
         [SerializeField] private float maxDepenetrationVelocity = 2f;
         [SerializeField] private float maxAngularVelocity = 200f;
+        [SerializeField][Min(1)] private int maxRolls = 3;
 
         public Rigidbody Body { get; private set; }
         public KneadResult Knead { get; private set; }
+        public int MaxRolls => maxRolls;
+        public int RollsLeft { get; private set; }
 
         [Header("Collision Audio")]
         [SerializeField] private AudioClip collisionSound;
@@ -36,6 +39,7 @@ namespace BreadBowl.Bowling
             Body = GetComponent<Rigidbody>();
             Body.maxDepenetrationVelocity = maxDepenetrationVelocity;
             Body.maxAngularVelocity = maxAngularVelocity;
+            RollsLeft = maxRolls;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -105,6 +109,11 @@ namespace BreadBowl.Bowling
             {
                 Destroy(physicsMaterial);
             }
+        }
+
+        public void UseRoll()
+        {
+            RollsLeft = Mathf.Max(0, RollsLeft - 1);
         }
 
     #if UNITY_EDITOR

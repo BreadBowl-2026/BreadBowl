@@ -214,6 +214,8 @@ namespace BreadBowl.Levels
 
         private void HandleLaunched()
         {
+            currentLoaf.UseRoll();
+
             if (stages.Length > 0)
             {
                 stages[stageIndex].RecordRoll();
@@ -260,7 +262,7 @@ namespace BreadBowl.Levels
 
             cameraFollow.enabled = false;
             launcher.gameObject.SetActive(false);
-            Destroy(loaf.gameObject);
+            ReturnOrDiscard(loaf);
             currentLoaf = null;
 
             if (completed)
@@ -283,6 +285,28 @@ namespace BreadBowl.Levels
             }
 
             GoToTable(message);
+        }
+
+        private void ReturnOrDiscard(Loaf loaf)
+        {
+            if (loaf.RollsLeft <= 0)
+            {
+                Destroy(loaf.gameObject);
+                return;
+            }
+
+            Rigidbody body = loaf.Body;
+
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+
+            body.isKinematic = true;
+            body.interpolation = RigidbodyInterpolation.None;
+            loaf.transform.SetPositionAndRotation(table.transform.position + Vector3.up, Quaternion.identity);
+            table.Place(loaf);
         }
 
         private LevelConstraint FindViolation(Loaf loaf)
