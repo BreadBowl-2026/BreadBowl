@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace BreadBowl.Bowling
 {
@@ -39,9 +38,6 @@ namespace BreadBowl.Bowling
         [SerializeField] private bool snapToGround = true;
         [SerializeField] private float snapLift = 1f;
         [SerializeField] private float snapMaxDistance = 10f;
-
-        [Header("Testing")]
-        [SerializeField] private Key resetKey = Key.R;
 
         private Transform ballTransform;
         private Vector3 startPosition;
@@ -95,11 +91,6 @@ namespace BreadBowl.Bowling
 
         private void Update()
         {
-            if (resetKey != Key.None && Keyboard.current != null && Keyboard.current[resetKey].wasPressedThisFrame)
-            {
-                ResetLaunch();
-            }
-
             if (HasLaunched)
             {
                 return;
