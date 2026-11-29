@@ -27,8 +27,6 @@ public class BreadBaker : MonoBehaviour
     [SerializeField] private float maxLumpiness = 0.15f;
     [Range(0f, 3f)]
     [SerializeField] private float fallbackKneadPosition = 1.5f;
-    // [Range(0f, 2f)]
-    // [SerializeField] private float kneadQuality = 0.7f;
 
     [SerializeField] private Vector3 rawSize = new Vector3(3f, 0.8f, 3f);
     [SerializeField] private Vector3 bakedSize = new Vector3(3.3f, 2.5f, 3.3f);
@@ -37,6 +35,10 @@ public class BreadBaker : MonoBehaviour
     [SerializeField] private float maxNormalStrength = 2f;
     [SerializeField] private float startFriction = .8f;
     [SerializeField] private float endFriction = 0.2f;
+
+    [Header("Spin")]
+    [SerializeField] private float underbakedAngularDamping = 1.5f;
+    [SerializeField] private float bakedAngularDamping = 0.05f;
 
     [Header("UI")]
     [SerializeField] private Slider bakingProgress;
@@ -57,11 +59,13 @@ public class BreadBaker : MonoBehaviour
     public Material BakedMaterial => doughMaterial;
     public float BakedDynamicFriction => dynamicFriction;
     public float BakedStaticFriction => staticFriction;
+    public float BakedAngularDamping => angularDamping;
 
     private Transform dough;
     private Material doughMaterial;
     private float dynamicFriction;
     private float staticFriction;
+    private float angularDamping;
     private Mesh doughMesh;
     private Vector3[] originalVertices;
     private Vector3 startPosition;
@@ -71,12 +75,8 @@ public class BreadBaker : MonoBehaviour
     private float[] vertexLump;
     private BreadShape shape;
 
-    // unused commented out to prevent unity warning
-    // private string kneadLabel = "Perfectly Kneaded";
     private float kneadRise = 1f;
     private float kneadWidth = 1f;
-    // unused commented out to prevent unity warning
-    // private float kneadRoughness = 0f;
 
     private bool isBaking = false;
     private float elapsedTime = 0f;
@@ -164,6 +164,7 @@ public class BreadBaker : MonoBehaviour
         doughMaterial.SetFloat("_BumpScale", 0f);
         dynamicFriction = startFriction;
         staticFriction = startFriction;
+        angularDamping = underbakedAngularDamping;
     }
 
     public void StartBaking()
@@ -290,13 +291,13 @@ public class BreadBaker : MonoBehaviour
             dynamicFriction = friction;
             staticFriction = friction;
 
+            angularDamping = Mathf.Lerp(underbakedAngularDamping, bakedAngularDamping, progress);
+
             ChangeShape(progress);
 
             bakingProgress.value = Mathf.Clamp01(
                 elapsedTime / maxBakeTime
             );
-
-          
 
             yield return null;
         }
