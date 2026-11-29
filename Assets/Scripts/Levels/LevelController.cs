@@ -15,6 +15,7 @@ namespace BreadBowl.Levels
     {
         public LevelOutcome Outcome;
         public int LoavesBowled;
+        public int TotalRolls;
         public float Time;
         public List<ResultStat> Stats;
     }
@@ -49,6 +50,7 @@ namespace BreadBowl.Levels
         private ResultUI resultUI;
         private LevelResult result;
         private int loavesBowled;
+        private int totalRolls;
         private float startTime;
         private int stageIndex;
 
@@ -201,7 +203,6 @@ namespace BreadBowl.Levels
 
         private void StartBowling(Loaf loaf)
         {
-            loavesBowled++;
             currentLoaf = loaf;
             laneUI.Hide();
             MoveCameraTo(launchPoint.CameraView);
@@ -214,6 +215,12 @@ namespace BreadBowl.Levels
 
         private void HandleLaunched()
         {
+            if (currentLoaf.RollsLeft == currentLoaf.MaxRolls)
+            {
+                loavesBowled++;
+            }
+
+            totalRolls++;
             currentLoaf.UseRoll();
 
             if (stages.Length > 0)
@@ -433,6 +440,7 @@ namespace BreadBowl.Levels
             List<ResultStat> stats = new List<ResultStat>
             {
                 new ResultStat("Loaves bowled", loavesBowled.ToString()),
+                new ResultStat("Attempts", totalRolls.ToString()),
                 new ResultStat("Time", FormatTime(time))
             };
 
@@ -447,6 +455,7 @@ namespace BreadBowl.Levels
             {
                 Outcome = outcome,
                 LoavesBowled = loavesBowled,
+                TotalRolls = totalRolls,
                 Time = time,
                 Stats = stats
             };
