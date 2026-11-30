@@ -9,6 +9,7 @@ public class DoughMultiplierGate : LevelGoal
     private const int BonusLoafCount = 2;
 
     [Header("Solid frame")]
+    [Tooltip("Adds solid collider posts on both sides of the opening. The opening itself stays a trigger, so bonus dough only spawns when the loaf passes through it.")]
     [SerializeField] private bool solidPosts = true;
     [SerializeField, Min(0.01f)] private float postWidth = 0.12f;
 

@@ -16,9 +16,14 @@ namespace BreadBowl.Bowling
 
         [SerializeField] private float maxDepenetrationVelocity = 2f;
         [SerializeField] private float maxAngularVelocity = 200f;
+        [SerializeField][Min(1)] private int maxRolls = 3;
+        [SerializeField] private LoafStats stats;
 
         public Rigidbody Body { get; private set; }
         public KneadResult Knead { get; private set; }
+        public LoafStats Stats => stats;
+        public int MaxRolls => maxRolls;
+        public int RollsLeft { get; private set; }
 
         [Header("Collision Audio")]
         [SerializeField] private AudioClip collisionSound;
@@ -36,6 +41,7 @@ namespace BreadBowl.Bowling
             Body = GetComponent<Rigidbody>();
             Body.maxDepenetrationVelocity = maxDepenetrationVelocity;
             Body.maxAngularVelocity = maxAngularVelocity;
+            RollsLeft = maxRolls;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -48,8 +54,7 @@ namespace BreadBowl.Bowling
             Material bakedMaterial, 
             Vector3 scale, 
             KneadResult knead, 
-            float dynamicFriction, 
-            float staticFriction
+            LoafStats bakedStats
         ){
             mesh = bakedMesh;
             material = bakedMaterial;
@@ -60,10 +65,13 @@ namespace BreadBowl.Bowling
             
             GetComponent<MeshRenderer>().sharedMaterial = material;
             transform.localScale = scale;
+            stats = bakedStats;
 
             physicsMaterial = GetComponent<MeshCollider>().material;
-            physicsMaterial.dynamicFriction = dynamicFriction;
-            physicsMaterial.staticFriction = staticFriction;
+            physicsMaterial.dynamicFriction = stats.DynamicFriction;
+            physicsMaterial.staticFriction = stats.StaticFriction;
+
+            Body.angularDamping = stats.AngularDamping;
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -102,6 +110,11 @@ namespace BreadBowl.Bowling
             {
                 Destroy(physicsMaterial);
             }
+        }
+
+        public void UseRoll()
+        {
+            RollsLeft = Mathf.Max(0, RollsLeft - 1);
         }
 
     #if UNITY_EDITOR

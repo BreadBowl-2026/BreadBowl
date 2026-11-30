@@ -772,9 +772,9 @@ RectTransform:
   m_Father: {fileID: 8295040463179487827}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -17, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7429483177570075961
 CanvasRenderer:
@@ -984,7 +984,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 24}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &5051552945863728255
 MonoBehaviour:
@@ -2237,7 +2237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3274471713429887593, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -170
+      value: 170
       objectReference: {fileID: 0}
     - target: {fileID: 3274471713429887593, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2360,6 +2360,10 @@ PrefabInstance:
       propertyPath: viewer
       value: 
       objectReference: {fileID: 6466639903507793347}
+    - target: {fileID: 5398076924431158290, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1102
+      objectReference: {fileID: 0}
     - target: {fileID: 6108360914083041616, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
       propertyPath: cameraRig
       value: 
@@ -2367,6 +2371,10 @@ PrefabInstance:
     - target: {fileID: 6558052105051997507, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7202941587358737191, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1104
       objectReference: {fileID: 0}
     - target: {fileID: 7811172995432405907, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
       propertyPath: m_VersionIndex
@@ -2672,7 +2680,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3274471713429887593, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 170
+      value: -170
       objectReference: {fileID: 0}
     - target: {fileID: 3274471713429887593, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
       propertyPath: m_AnchoredPosition.y
