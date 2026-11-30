@@ -8,6 +8,10 @@ public class DoughMultiplierGate : LevelGoal
 {
     private const int BonusLoafCount = 2;
 
+    [Header("Solid frame")]
+    [SerializeField] private bool solidPosts = true;
+    [SerializeField, Min(0.01f)] private float postWidth = 0.12f;
+
     [Header("Bonus dough placement")]
    
     [SerializeField, Min(0.1f)] private float spawnAhead = 0.65f;
@@ -18,7 +22,37 @@ public class DoughMultiplierGate : LevelGoal
     private Loaf pendingLoaf;
     private float spawnHeight;
 
-    private void Awake() => GetComponent<BoxCollider>().isTrigger = true;
+    // True once this roll's loaf has passed through the gate and spawned the bonus dough.
+    public bool BonusReleased { get; private set; }
+
+    private void Awake()
+    {
+        BoxCollider opening = GetComponent<BoxCollider>();
+        opening.isTrigger = true;
+        if (solidPosts)
+            BuildPosts(opening);
+    }
+
+    // Solid posts sit just outside each side of the trigger opening (local X axis).
+    private void BuildPosts(BoxCollider opening)
+    {
+        if (transform.Find("GatePost Left") != null)
+            return;
+
+        float offset = opening.size.x * 0.5f + postWidth * 0.5f;
+        for (int i = 0; i < 2; i++)
+        {
+            GameObject post = new GameObject(i == 0 ? "GatePost Left" : "GatePost Right");
+            post.transform.SetParent(transform, false);
+            post.layer = gameObject.layer;
+
+            BoxCollider box = post.AddComponent<BoxCollider>();
+            box.isTrigger = false;
+            box.size = new Vector3(postWidth, opening.size.y, opening.size.z);
+            box.center = opening.center + Vector3.right * (i == 0 ? -offset : offset);
+        }
+    }
+
     public override void OnRollStarted(Loaf loaf) => ResetBonus(loaf);
     public override void ResetForNextRoll() => ResetBonus(null);
     public override bool IsComplete(Loaf loaf) => true;
@@ -35,6 +69,7 @@ public class DoughMultiplierGate : LevelGoal
             return;
 
         pendingLoaf = null;
+        BonusReleased = true;
         spawnHeight = originalBody.position.y;
 
         Vector3 velocity = originalBody.linearVelocity;
@@ -98,6 +133,7 @@ public class DoughMultiplierGate : LevelGoal
         }
 
         bonusLoaves.Clear();
+        BonusReleased = false;
         pendingLoaf = nextLoaf;
     }
 }
