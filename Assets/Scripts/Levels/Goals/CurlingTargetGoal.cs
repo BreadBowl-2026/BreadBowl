@@ -18,7 +18,6 @@ namespace BreadBowl.Levels
             {
                 if (IsLoafInHouse(loaf) && LoafDistanceFromTarget(loaf) < LoafDistanceFromTarget(enemyLoaf))
                 {
-                    Debug.Log(LoafDistanceFromTarget(loaf));
                     return true;
                 } else
                 {
