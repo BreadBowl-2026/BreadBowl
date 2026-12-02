@@ -2987,7 +2987,7 @@ PrefabInstance:
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: testLoaf
       value: 
-      objectReference: {fileID: 1639312390030393456, guid: 45932de363147e34cbc422b30bb060e5, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: stages.Array.size
       value: 2

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c96d23744f8135c498550cf269f08854, type: 3}
+  m_Name: Curling
+  m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Levels.LevelInfo
+  displayName: Eye on the Hoagie
+  sceneName: Curling
+  description: Curl your bread to the target and knock stray loaves out of the way!
+  screenshot: {fileID: 5934982127627403864, guid: a776a28c313f27341a38e2f97f6ac27a, type: 3}
