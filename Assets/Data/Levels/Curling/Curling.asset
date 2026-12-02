@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c96d23744f8135c498550cf269f08854, type: 3}
   m_Name: Curling
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Levels.LevelInfo
-  displayName: Eye on the Hoagie
+  displayName: Curling Scones
   sceneName: Curling
   description: Curl your bread to the target and knock stray loaves out of the way!
   screenshot: {fileID: 5934982127627403864, guid: a776a28c313f27341a38e2f97f6ac27a, type: 3}

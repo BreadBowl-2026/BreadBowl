@@ -1479,6 +1479,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -45.113
       objectReference: {fileID: 0}
+    - target: {fileID: 4541313371320241035, guid: a44e396a27c7afe43a7d22c168c3df15, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5529185789276165572, guid: a44e396a27c7afe43a7d22c168c3df15, type: 3}
+      propertyPath: levelInfo
+      value: 
+      objectReference: {fileID: 11400000, guid: d17c7e0c81ac84a4d9c0e0a7795db9f0, type: 2}
     - target: {fileID: 5919241428066942683, guid: a44e396a27c7afe43a7d22c168c3df15, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.11
@@ -1558,6 +1566,10 @@ PrefabInstance:
     - target: {fileID: 7071519897632694877, guid: a44e396a27c7afe43a7d22c168c3df15, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 9.624
+      objectReference: {fileID: 0}
+    - target: {fileID: 8092501581626429633, guid: a44e396a27c7afe43a7d22c168c3df15, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
