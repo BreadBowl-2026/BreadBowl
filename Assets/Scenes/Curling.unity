@@ -896,7 +896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Levels.CurlingTargetGoal
   targetCenter: {fileID: 416031257}
-  distanceToTargetCenter: 2.7
+  distanceToTargetCenter: 2.5
   enemyLoaf: {fileID: 316568776}
 --- !u!64 &416031259
 MeshCollider:
@@ -2557,7 +2557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Levels.CurlingTargetGoal
   targetCenter: {fileID: 1142609359}
-  distanceToTargetCenter: 2.7
+  distanceToTargetCenter: 2.5
   enemyLoaf: {fileID: 0}
 --- !u!1 &1170444115
 GameObject:
@@ -3233,6 +3233,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 619472625}
+    - target: {fileID: 6609003795485935151, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1105
+      objectReference: {fileID: 0}
     - target: {fileID: 7691499464920539219, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.5
@@ -3245,6 +3249,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2145028047}
+    - target: {fileID: 8262920621163407642, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1107
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
