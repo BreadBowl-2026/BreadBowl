@@ -453,6 +453,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 231516639202253728, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
+      propertyPath: m_Color.b
+      value: 0.18039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 231516639202253728, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
+      propertyPath: m_Color.g
+      value: 0.23137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 231516639202253728, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5568628
+      objectReference: {fileID: 0}
     - target: {fileID: 975000000000000001, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
       propertyPath: m_Name
       value: MainMenuCanvas
@@ -572,6 +584,10 @@ PrefabInstance:
     - target: {fileID: 6151661933675949123, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733077884650946584, guid: 62a7a4e0fa61453aa26c4ba08ea2a7b0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -194
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
