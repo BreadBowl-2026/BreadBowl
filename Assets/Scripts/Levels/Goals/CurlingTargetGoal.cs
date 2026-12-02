@@ -12,18 +12,13 @@ namespace BreadBowl.Levels
         [SerializeField] private float distanceToTargetCenter = 3f;
         [SerializeField] private Loaf enemyLoaf;
 
-        //public void AddResults(List<ResultStat> stats)
-        //{
-        //    throw new System.NotImplementedException();
-        //}
-
         public override bool IsComplete(Loaf loaf)
         {
-            //return LoafDistanceFromTarget(loaf);
             if (enemyLoaf)
             {
                 if (IsLoafInHouse(loaf) && LoafDistanceFromTarget(loaf) < LoafDistanceFromTarget(enemyLoaf))
                 {
+                    Debug.Log(LoafDistanceFromTarget(loaf));
                     return true;
                 } else
                 {
