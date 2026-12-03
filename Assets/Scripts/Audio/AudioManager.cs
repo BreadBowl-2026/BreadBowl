@@ -23,10 +23,10 @@ public class AudioManager : MonoBehaviour
     public float doughVolume { get; private set; } = 1f;
 
     [Header("Mute States")]
-    [field: SerializeField] public bool masterMuted { get; private set; }
-    [field: SerializeField] public bool musicMuted { get; private set; }
-    [field: SerializeField] public bool sfxMuted { get; private set; }
-    [field: SerializeField] public bool doughMuted { get; private set; }
+    [field: SerializeField] public bool masterMuted { get; private set; } = false;
+    [field: SerializeField] public bool musicMuted { get; private set; } = false;
+    [field: SerializeField] public bool sfxMuted { get; private set; } = false;
+    [field: SerializeField] public bool doughMuted { get; private set; } = false;
 
     [Header("Randomness")]
     [SerializeField] private Vector2 pitchRange = new Vector2(0.8f, 1.2f);
@@ -44,7 +44,10 @@ public class AudioManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        ApplyAllVolumes();
+        ApplyMasterVolume();
+        ApplyMusicVolume();
+        ApplySfxVolume();
+        ApplyDoughVolume();
     }
 
     // -------------------------
@@ -53,13 +56,18 @@ public class AudioManager : MonoBehaviour
     public void SetMasterVolume(float value)
     {
         masterVolume = value;
-        ApplyAllVolumes();
+        ApplyMasterVolume();
     }
 
     public void SetMasterMuted(bool muted)
     {
         masterMuted = !muted;
-        ApplyAllVolumes();
+        ApplyMasterVolume();
+    }
+
+    private void ApplyMasterVolume()
+    {
+        AudioListener.volume = masterMuted ? 0f : masterVolume;
     }
 
     // -------------------------
@@ -68,13 +76,18 @@ public class AudioManager : MonoBehaviour
     public void SetMusicVolume(float value)
     {
         musicVolume = value;
-        ApplyAllVolumes();
+        ApplyMusicVolume();
     }
 
     public void SetMusicMuted(bool muted)
     {
         musicMuted = !muted;
-        ApplyAllVolumes();
+        ApplyMusicVolume();
+    }
+
+    private void ApplyMusicVolume()
+    {
+        musicSource.volume = musicMuted ? 0f : musicVolume;
     }
 
     // -------------------------
@@ -83,13 +96,18 @@ public class AudioManager : MonoBehaviour
     public void SetSFXVolume(float value)
     {
         sfxVolume = value;
-        ApplyAllVolumes();
+        ApplySfxVolume();
     }
 
     public void SetSFXMuted(bool muted)
     {
         sfxMuted = !muted;
-        ApplyAllVolumes();
+        ApplySfxVolume();
+    }
+
+    private void ApplySfxVolume()
+    {
+        sfxSource.volume = sfxMuted ? 0f : sfxVolume;
     }
 
     public bool IsSFXMuted()
@@ -154,43 +172,18 @@ public class AudioManager : MonoBehaviour
     public void SetDoughVolume(float value)
     {
         doughVolume = value;
-        ApplyAllVolumes();
+        ApplyDoughVolume();
     }
 
     public void SetDoughMuted(bool muted)
     {
         doughMuted = !muted;
-        ApplyAllVolumes();
+        ApplyDoughVolume();
     }
 
-    public bool IsDoughMuted()
+    private void ApplyDoughVolume()
     {
-        return masterMuted || doughMuted;
+        doughSource.volume = doughMuted ? 0f : doughVolume;
     }
-
-    // -------------------------
-    // Apply Global Volume
-    // -------------------------
-    private void ApplyAllVolumes()
-    {
-        // Master mute affects all audio.
-        AudioListener.volume = masterMuted ? 0f : masterVolume;
-
-        if (musicSource != null)
-        {
-            musicSource.volume = musicMuted ? 0f : musicVolume;
-        }
-        if (sfxSource != null)
-        {
-            sfxSource.volume = sfxMuted ? 0f : sfxVolume;
-        }
-        if (doughSource != null)
-        {
-            doughSource.volume = doughMuted ? 0f : doughVolume;
-        }
-        Debug.Log($"Master: {masterVolume}, " +
-            $"Music: {musicSource.volume}, " +
-            $"SFX: {sfxSource.volume}, " +
-            $"Dough: {doughSource.volume}");
-    }
+    
 }

@@ -3,6 +3,10 @@ using UnityEngine.UI;
 
 public class SoundMenu : MonoBehaviour
 {
+    [Header("Master Volume")]
+    [SerializeField] private Toggle masterToggle;
+    [SerializeField] private Slider masterSlider;
+
     [Header("Music Volume")]
     [SerializeField] private Toggle musicToggle;
     [SerializeField] private Slider musicSlider;
@@ -18,6 +22,12 @@ public class SoundMenu : MonoBehaviour
 
     private void Awake()
     {
+        // Music
+        masterToggle.isOn = !AudioManager.Instance.masterMuted;
+        masterToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetMasterMuted(value));
+        masterSlider.value = AudioManager.Instance.masterVolume;
+        masterSlider.onValueChanged.AddListener((value) => AudioManager.Instance.SetMasterVolume(value));
+
         // Music
         musicToggle.isOn = !AudioManager.Instance.musicMuted;
         musicToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetMusicMuted(value));

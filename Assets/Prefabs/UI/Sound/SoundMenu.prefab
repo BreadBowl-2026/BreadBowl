@@ -3443,6 +3443,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c105c4993f22fbc4e896033e1f2132a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundMenu
+  masterToggle: {fileID: 7765611796635454526}
+  masterSlider: {fileID: 1563234570986665489}
   musicToggle: {fileID: 7934212860349995593}
   musicSlider: {fileID: 1119893845654655063}
   sfxToggle: {fileID: 8206642504261510024}

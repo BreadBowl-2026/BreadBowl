@@ -73,8 +73,7 @@ public class DoughSoundPlayer : MonoBehaviour
             return;
         
         // is sfx and kneading muted
-        if (AudioManager.Instance == null || AudioManager.Instance.IsDoughMuted()
-            )
+        if (AudioManager.Instance == null || AudioManager.Instance.doughMuted)
             return;
 
         PlayRandomKneadingSound();
