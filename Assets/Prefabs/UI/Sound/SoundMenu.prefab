@@ -450,18 +450,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetMasterMuted
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2068747612815964461}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -579,18 +567,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetMasterVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2744216496945366637}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -707,18 +683,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetDoughVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 5568663399863998104}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -1338,18 +1302,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetMusicVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 8285280917058251622}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -1983,18 +1935,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetSFXVolume
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 4516889091874170289}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -2628,18 +2568,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetMusicMuted
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 5763498860493294624}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -3267,18 +3195,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetSFXMuted
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 5084566927280302921}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -3390,18 +3306,6 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8195618126701227887, guid: bc5dfa6d41b3fa649a913c2ac9ee29e7, type: 3}
-        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
-        m_MethodName: SetDoughMuted
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2970597041138271526}
         m_TargetAssemblyTypeName: ButtonSoundPlayer, Assembly-CSharp
         m_MethodName: PlayButtonSound
@@ -3539,6 +3443,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c105c4993f22fbc4e896033e1f2132a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundMenu
+  musicToggle: {fileID: 7934212860349995593}
+  musicSlider: {fileID: 1119893845654655063}
+  sfxToggle: {fileID: 8206642504261510024}
+  sfxSlider: {fileID: 2504994633782821752}
+  doughToggle: {fileID: 6598969612567501705}
+  doughSlider: {fileID: 2032288167190375163}
 --- !u!1 &7149503345115996232
 GameObject:
   m_ObjectHideFlags: 0

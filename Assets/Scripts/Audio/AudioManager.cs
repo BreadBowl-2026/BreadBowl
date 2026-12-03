@@ -10,16 +10,23 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource doughSource;
 
     [Header("Volume")]
-    [SerializeField, Range(0f, 1f)] private float masterVolume = 1f;
-    [SerializeField, Range(0f, 1f)] private float musicVolume = 0.2f;
-    [SerializeField, Range(0f, 1f)] private float sfxVolume = 1f;
-    [SerializeField, Range(0f, 1f)] private float doughVolume = 1f;
+    [field: SerializeField, Range(0f, 1f)] 
+    public float masterVolume { get; private set; } = 1f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float musicVolume { get; private set; } = 0.2f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float sfxVolume { get; private set; } = 1f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float doughVolume { get; private set; } = 1f;
 
     [Header("Mute States")]
-    private bool masterMuted;
-    private bool musicMuted;
-    private bool sfxMuted;
-    private bool doughMuted;
+    [field: SerializeField] public bool masterMuted { get; private set; }
+    [field: SerializeField] public bool musicMuted { get; private set; }
+    [field: SerializeField] public bool sfxMuted { get; private set; }
+    [field: SerializeField] public bool doughMuted { get; private set; }
 
     [Header("Randomness")]
     [SerializeField] private Vector2 pitchRange = new Vector2(0.8f, 1.2f);
@@ -109,6 +116,18 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public void PlaySFXPitchVolume(AudioClip clip, float pitch, float volume)
+    {
+        if (sfxSource != null && clip != null && !IsSFXMuted())
+        {
+            sfxSource.pitch = pitch;
+            Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
+            sfxSource.PlayOneShot(clip, volume);
+            sfxSource.pitch = 1f; // Reset pitch after playing
+            sfxSource.volume = sfxVolume; // Reset volume after playing
+        }
+    }
+
     public void PlayContinuousSound(AudioClip clip)
     {
         if (sfxSource != null && clip != null && !IsSFXMuted())
@@ -169,5 +188,9 @@ public class AudioManager : MonoBehaviour
         {
             doughSource.volume = doughMuted ? 0f : doughVolume;
         }
+        Debug.Log($"Master: {masterVolume}, " +
+            $"Music: {musicSource.volume}, " +
+            $"SFX: {sfxSource.volume}, " +
+            $"Dough: {doughSource.volume}");
     }
 }

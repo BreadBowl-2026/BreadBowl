@@ -45,7 +45,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d3c806411e173fe4198242ea5e8fef95, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
+  m_Volume: 0.070680656
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -174,7 +174,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.051659513
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -267,7 +267,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2114641119439796522}
-  - component: {fileID: 8195618126701227887}
+  - component: {fileID: 5597747035591154531}
   - component: {fileID: 5507907313666070984}
   m_Layer: 0
   m_Name: AudioManager
@@ -294,7 +294,7 @@ Transform:
   - {fileID: 5573962838974613610}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8195618126701227887
+--- !u!114 &5597747035591154531
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -309,10 +309,15 @@ MonoBehaviour:
   musicSource: {fileID: 8526127385220076683}
   sfxSource: {fileID: 9164208783904090322}
   doughSource: {fileID: 3034392221687795893}
-  masterVolume: 1
-  musicVolume: 0.1
-  sfxVolume: 1
-  doughVolume: 1
+  <masterVolume>k__BackingField: 1
+  <musicVolume>k__BackingField: 0.2
+  <sfxVolume>k__BackingField: 1
+  <doughVolume>k__BackingField: 1
+  <masterMuted>k__BackingField: 0
+  <musicMuted>k__BackingField: 0
+  <sfxMuted>k__BackingField: 0
+  <doughMuted>k__BackingField: 0
+  pitchRange: {x: 0.8, y: 1.2}
 --- !u!114 &5507907313666070984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,7 +386,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.20253187
   m_Pitch: 1
   Loop: 0
   Mute: 0
