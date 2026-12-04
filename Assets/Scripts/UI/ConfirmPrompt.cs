@@ -18,12 +18,13 @@ namespace BreadBowl
         {
             confirmButton.onClick.AddListener(Confirm);
             cancelButton.onClick.AddListener(Close);
-            Close();
         }
 
         public void Ask(string message, Action confirmed)
         {
             messageText.text = message;
+            TMP_Text label = confirmButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = "YES";
             onConfirm = confirmed;
             panel.SetActive(true);
         }
