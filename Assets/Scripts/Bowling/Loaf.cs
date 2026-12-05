@@ -18,12 +18,14 @@ namespace BreadBowl.Bowling
         [SerializeField] private float maxAngularVelocity = 200f;
         [SerializeField][Min(1)] private int maxRolls = 3;
         [SerializeField] private LoafStats stats;
+        [SerializeField] private BreadShape shape;
 
         public Rigidbody Body { get; private set; }
         public KneadResult Knead { get; private set; }
         public LoafStats Stats => stats;
         public int MaxRolls => maxRolls;
         public int RollsLeft { get; private set; }
+        public BreadShape Shape => shape;
 
         [Header("Collision Audio")]
         [SerializeField] private AudioClip collisionSound;
@@ -54,11 +56,13 @@ namespace BreadBowl.Bowling
             Material bakedMaterial, 
             Vector3 scale, 
             KneadResult knead, 
-            LoafStats bakedStats
+            LoafStats bakedStats,
+            BreadShape bakedShape
         ){
             mesh = bakedMesh;
             material = bakedMaterial;
             Knead = knead;
+            shape = bakedShape;
 
             GetComponent<MeshFilter>().sharedMesh = mesh;
             GetComponent<MeshCollider>().sharedMesh = mesh;

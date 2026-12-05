@@ -69,6 +69,7 @@ namespace BreadBowl
         private Placement showcaseHome;
         private Placement steamHome;
         private KneadResult kneadResult;
+        private BreadShape chosenShape;
         private GameObject tinModel;
 
         public event System.Action<Loaf> LoafReady;
@@ -177,7 +178,8 @@ namespace BreadBowl
                 new Material(breadBaker.BakedMaterial),
                 breadBaker.transform.lossyScale, 
                 kneadResult,
-                breadBaker.CreateStats());
+                breadBaker.CreateStats(),
+                chosenShape);
             breadBaker.gameObject.SetActive(false);
             loafTable.Place(loaf);
 
@@ -205,6 +207,7 @@ namespace BreadBowl
 
         private void HandleShapeFinished(BreadShape shape)
         {
+            chosenShape = shape;
             shapeStage.gameObject.SetActive(false);
             shapeCanvas.SetActive(false);
             breadBaker.SetShape(shape);

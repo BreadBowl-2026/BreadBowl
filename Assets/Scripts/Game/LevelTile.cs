@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using BreadBowl.Levels;
+using BreadBowl;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,14 @@ public class LevelTile : MonoBehaviour
     [SerializeField] private Image background;
     [SerializeField] private TMP_Text levelLabel;
     [SerializeField] private TMP_Text statusLabel;
+    [SerializeField] private ShapeBadge[] shapeBadges;
+
+    [Serializable]
+    private struct ShapeBadge
+    {
+        public BreadShape Shape;
+        public GameObject Icon;
+    }
 
     private static readonly Color Normal   = new Color(0.988f, 0.969f, 0.929f); 
     private static readonly Color Selected = new Color(0.894f, 0.714f, 0.475f);
@@ -27,6 +36,10 @@ public class LevelTile : MonoBehaviour
         background.color = playable ? Normal : Locked;
         button.interactable = playable;
         button.onClick.AddListener(() => onClick(index));
+        foreach (ShapeBadge badge in shapeBadges)
+        {
+            badge.Icon.SetActive(playable && LevelProgress.IsCompletedWith(info.SceneName, badge.Shape));
+        }
     }
 
     public void SetSelected(bool on)
