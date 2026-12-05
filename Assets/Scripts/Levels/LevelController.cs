@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using BreadBowl.Bowling;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BreadBowl.Levels
 {
@@ -266,6 +267,7 @@ namespace BreadBowl.Levels
 
             LevelConstraint violated = FindViolation(loaf);
             bool completed = violated == null && AllGoalsComplete(loaf);
+            BreadShape shape = loaf.Shape;
 
             cameraFollow.enabled = false;
             launcher.gameObject.SetActive(false);
@@ -274,7 +276,7 @@ namespace BreadBowl.Levels
 
             if (completed)
             {
-                CompleteStage();
+                CompleteStage(shape);
                 yield break;
             }
 
@@ -382,9 +384,10 @@ namespace BreadBowl.Levels
             cameraFollow.transform.SetPositionAndRotation(view.position, view.rotation);
         }
 
-        private void Complete()
+        private void Complete(BreadShape shape)
         {
             result = BuildResult(LevelOutcome.Completed);
+            LevelProgress.RecordCompletion(SceneManager.GetActiveScene().name, totalRolls, shape);
             resultUI.Show(completeMessage, result);
         }
 
@@ -397,11 +400,11 @@ namespace BreadBowl.Levels
             launchPoint = stage.LaunchPoint;
         }
 
-        private void CompleteStage()
+        private void CompleteStage(BreadShape shape)
         {
             if (stageIndex >= stages.Length - 1)
             {
-                Complete();
+                Complete(shape);
                 return;
             }
 
