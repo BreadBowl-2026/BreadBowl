@@ -4172,7 +4172,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 136540776093551461, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 428673538348125582, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4308,19 +4308,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 3016688619749416257, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -106
       objectReference: {fileID: 0}
     - target: {fileID: 3091728877522238332, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
@@ -4374,25 +4374,29 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3928087311700895264, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4096122467439294335, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1597167803}
     - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 4105250947349493673, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -32
       objectReference: {fileID: 0}
     - target: {fileID: 4777636818624582761, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
@@ -4440,7 +4444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5358393054962552702, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5793865857203587137, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
@@ -4530,6 +4534,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 411.81046
       objectReference: {fileID: 0}
+    - target: {fileID: 7554064759526800821, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7691499464920539219, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.95
@@ -4558,12 +4566,19 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 1122
       objectReference: {fileID: 0}
+    - target: {fileID: 8763067571394177002, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8838561595976970349, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7554064759526800821, guid: 09254468e7e984144941f7f459290abe, type: 3}
+    - {fileID: 3973740082161643889, guid: 09254468e7e984144941f7f459290abe, type: 3}
+    - {fileID: 2738230494171978649, guid: 09254468e7e984144941f7f459290abe, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3735416373785128090, guid: 09254468e7e984144941f7f459290abe, type: 3}
       insertIndex: -1
@@ -5982,6 +5997,10 @@ MonoBehaviour:
     the diagonal arrows or Q/E to change the launch angle. Use the arrows on the
     right or your arrow keys to rotate your bread ball. Press Launch or SPACE to
     send your bread flying!
+  kneadAgainButton: {fileID: 0}
+  changeShapeButton: {fileID: 0}
+  kneadAgainBakingButton: {fileID: 0}
+  kneadAgainShowcaseButton: {fileID: 0}
 --- !u!1001 &1409229812
 PrefabInstance:
   m_ObjectHideFlags: 0
