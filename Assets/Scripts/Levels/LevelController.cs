@@ -128,7 +128,7 @@ namespace BreadBowl.Levels
 
             StartAttempt();
 
-            AudioManager.Instance.PlayMusic(music);
+            AudioManager.Instance?.PlayMusic(music);
 
             // The intro only plays here, once per level load. Baking more
             // loaves goes back through GoToKitchen and never replays it.

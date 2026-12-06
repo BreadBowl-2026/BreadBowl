@@ -45,7 +45,7 @@ public class Sound_Bowling_Pin : MonoBehaviour
         if (impactVelocity < bigImpactVelocityRange.x)
         {
             impactVolume = Mathf.InverseLerp(smallImpactVelocityRange.x, smallImpactVelocityRange.y, impactVelocity);
-            impactVelocity *= smallImpactVolumeNerfRatio; // nerf the volume bc too loud
+            impactVolume *= smallImpactVolumeNerfRatio; // nerf the volume bc too loud
             AudioManager.Instance.PlaySFXPitchVolume(smallCollisionSound, pitch, impactVolume);
             return;
         }

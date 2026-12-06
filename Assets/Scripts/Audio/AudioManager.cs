@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -53,6 +54,19 @@ public class AudioManager : MonoBehaviour
         ApplyDoughVolume();
     }
 
+    private void OnEnable()
+    {
+        // Subscribe to scene loaded event
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        // Unsubscribe from scene loaded event
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+
     // -------------------------
     // Master Volume
     // -------------------------
@@ -73,6 +87,7 @@ public class AudioManager : MonoBehaviour
         AudioListener.volume = masterMuted ? 0f : masterVolume;
     }
 
+
     // -------------------------
     // Music Volume
     // -------------------------
@@ -90,24 +105,30 @@ public class AudioManager : MonoBehaviour
 
     private void ApplyMusicVolume()
     {
-        musicSource.volume = musicMuted ? 0f : musicVolume;
+        if (musicSource != null)
+            musicSource.volume = musicMuted ? 0f : musicVolume;
     }
 
     public void PlayMusic(AudioClip clip)
     {
-        if (musicSource != null && !musicMuted)
+        if (musicSource == null)
         {
-            if (clip != null)
-            {
-                musicSource.clip = clip;
-            }
-            else
-            {
-                musicSource.clip = defaultMusic;
-            }
-            musicSource.Play();
+            return;
         }
+
+        AudioClip next = clip != null 
+            ? clip 
+            : defaultMusic;
+
+        if (musicSource.isPlaying && musicSource.clip == next)
+        {
+            return; // Already playing the requested music, don't restart it
+        }
+
+        musicSource.clip = next;
+        musicSource.Play();
     }
+
 
     // -------------------------
     // SFX Volume
@@ -126,7 +147,8 @@ public class AudioManager : MonoBehaviour
 
     private void ApplySfxVolume()
     {
-        sfxSource.volume = sfxMuted ? 0f : sfxVolume;
+        if (sfxSource != null)
+            sfxSource.volume = sfxMuted ? 0f : sfxVolume;
     }
 
     public bool IsSFXMuted()
@@ -186,6 +208,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+
     // -------------------------
     // Kneading Volume
     // -------------------------
@@ -203,7 +226,19 @@ public class AudioManager : MonoBehaviour
 
     private void ApplyDoughVolume()
     {
-        doughSource.volume = doughMuted ? 0f : doughVolume;
+        if (doughSource != null)
+            doughSource.volume = doughMuted ? 0f : doughVolume;
     }
-    
+
+
+    // -------------------------
+    // Scene Detection Music
+    // -------------------------
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainMenu")
+        {
+            PlayMusic(defaultMusic);
+        }
+    }
 }

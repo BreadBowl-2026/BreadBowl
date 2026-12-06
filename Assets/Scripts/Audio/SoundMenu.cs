@@ -19,32 +19,42 @@ public class SoundMenu : MonoBehaviour
     [SerializeField] private Toggle doughToggle;
     [SerializeField] private Slider doughSlider;
 
+    private AudioManager audioManager;
+
 
     private void Awake()
     {
-        // Music
-        masterToggle.isOn = !AudioManager.Instance.masterMuted;
-        masterToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetMasterMuted(value));
-        masterSlider.value = AudioManager.Instance.masterVolume;
-        masterSlider.onValueChanged.AddListener((value) => AudioManager.Instance.SetMasterVolume(value));
+        audioManager = AudioManager.Instance;
+
+        if (audioManager == null)
+        {
+            Debug.LogError("No AudioManager instance in the scene. Sound menu will not work properly.");
+            return;
+        }
 
         // Music
-        musicToggle.isOn = !AudioManager.Instance.musicMuted;
-        musicToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetMusicMuted(value));
-        musicSlider.value = AudioManager.Instance.musicVolume;        
-        musicSlider.onValueChanged.AddListener((value) => AudioManager.Instance.SetMusicVolume(value));
+        masterToggle.isOn = !audioManager.masterMuted;
+        masterToggle.onValueChanged.AddListener((value) => audioManager.SetMasterMuted(value));
+        masterSlider.value = audioManager.masterVolume;
+        masterSlider.onValueChanged.AddListener((value) => audioManager.SetMasterVolume(value));
+
+        // Music
+        musicToggle.isOn = !audioManager.musicMuted;
+        musicToggle.onValueChanged.AddListener((value) => audioManager.SetMusicMuted(value));
+        musicSlider.value = audioManager.musicVolume;        
+        musicSlider.onValueChanged.AddListener((value) => audioManager.SetMusicVolume(value));
 
         // SFX
-        sfxToggle.isOn = !AudioManager.Instance.sfxMuted;
-        sfxToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetSFXMuted(value));
-        sfxSlider.value = AudioManager.Instance.sfxVolume;        
-        sfxSlider.onValueChanged.AddListener((value) => AudioManager.Instance.SetSFXVolume(value));
+        sfxToggle.isOn = !audioManager.sfxMuted;
+        sfxToggle.onValueChanged.AddListener((value) => audioManager.SetSFXMuted(value));
+        sfxSlider.value = audioManager.sfxVolume;        
+        sfxSlider.onValueChanged.AddListener((value) => audioManager.SetSFXVolume(value));
 
         // Dough
-        doughToggle.isOn = !AudioManager.Instance.doughMuted;
-        doughToggle.onValueChanged.AddListener((value) => AudioManager.Instance.SetDoughMuted(value));
-        doughSlider.value = AudioManager.Instance.doughVolume;
-        doughSlider.onValueChanged.AddListener((value) => AudioManager.Instance.SetDoughVolume(value));
+        doughToggle.isOn = !audioManager.doughMuted;
+        doughToggle.onValueChanged.AddListener((value) => audioManager.SetDoughMuted(value));
+        doughSlider.value = audioManager.doughVolume;
+        doughSlider.onValueChanged.AddListener((value) => audioManager.SetDoughVolume(value));
     }
 
     public void OpenMenu()
