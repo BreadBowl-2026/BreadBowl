@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 60ba84588fe32c5449f377ae97092fa2
+guid: b6242947841f1ec4eb51e2313c6c238b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2491354683407409490
-    second: pngtree-bowling-pins-png-image_6532690_0
+      213: -3700676018718914245
+    second: bowling_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pngtree-bowling-pins-png-image_6532690_0
+      name: bowling_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 360
-        height: 360
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eaedefd7d1eec6dd0800000000000000
-      internalID: -2491354683407409490
+      spriteID: b39c37b94ce84acc0800000000000000
+      internalID: -3700676018718914245
       vertices: []
       indices: 
       edges: []

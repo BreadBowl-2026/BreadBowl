@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c1ad074c426bd16489cf7899d9c4d969
+guid: 560a4caf38ba40f45b0140be6ef95aa1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -202426179458229370
-    second: 5771970_0
+      213: -4431494890709657585
+    second: bread_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 5771970_0
+      name: bread_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68b17285676d03df0800000000000000
-      internalID: -202426179458229370
+      spriteID: f08da4f30ea2082c0800000000000000
+      internalID: -4431494890709657585
       vertices: []
       indices: 
       edges: []
