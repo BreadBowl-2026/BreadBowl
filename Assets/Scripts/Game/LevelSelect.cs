@@ -31,6 +31,7 @@ public class LevelSelect : MonoBehaviour
     private void Start()
     {
         detailsContent.SetActive(false);
+        AudioManager.Instance?.PlayMusic(null); // music
         emptySelectionMessage.SetActive(true);
         startButton.onClick.AddListener(() => SceneManager.LoadScene(selected.SceneName));
         backButton.onClick.AddListener(() => SceneManager.LoadScene(mainMenuSceneName));

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -10,16 +11,31 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource doughSource;
 
     [Header("Volume")]
-    [SerializeField, Range(0f, 1f)] private float masterVolume = 1f;
-    [SerializeField, Range(0f, 1f)] private float musicVolume = 0.2f;
-    [SerializeField, Range(0f, 1f)] private float sfxVolume = 1f;
-    [SerializeField, Range(0f, 1f)] private float doughVolume = 1f;
+    [field: SerializeField, Range(0f, 1f)] 
+    public float masterVolume { get; private set; } = 1f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float musicVolume { get; private set; } = 0.2f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float sfxVolume { get; private set; } = 1f;
+
+    [field: SerializeField, Range(0f, 1f)] 
+    public float doughVolume { get; private set; } = 1f;
 
     [Header("Mute States")]
-    private bool masterMuted;
-    private bool musicMuted;
-    private bool sfxMuted;
-    private bool doughMuted;
+    [field: SerializeField] public bool masterMuted { get; private set; } = false;
+    [field: SerializeField] public bool musicMuted { get; private set; } = false;
+    [field: SerializeField] public bool sfxMuted { get; private set; } = false;
+    [field: SerializeField] public bool doughMuted { get; private set; } = false;
+
+    [Header("Randomness")]
+    [SerializeField] private Vector2 pitchRange = new Vector2(0.8f, 1.2f);
+
+    [Header("Music")]
+    [SerializeField] private AudioClip defaultMusic;
+    [SerializeField] private string mainMenuScene = "MainMenu";
+
 
     private void Awake()
     {
@@ -33,8 +49,24 @@ public class AudioManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        ApplyAllVolumes();
+        ApplyMasterVolume();
+        ApplyMusicVolume();
+        ApplySfxVolume();
+        ApplyDoughVolume();
     }
+
+    private void OnEnable()
+    {
+        // Subscribe to scene loaded event
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        // Unsubscribe from scene loaded event
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
 
     // -------------------------
     // Master Volume
@@ -42,14 +74,20 @@ public class AudioManager : MonoBehaviour
     public void SetMasterVolume(float value)
     {
         masterVolume = value;
-        ApplyAllVolumes();
+        ApplyMasterVolume();
     }
 
     public void SetMasterMuted(bool muted)
     {
         masterMuted = !muted;
-        ApplyAllVolumes();
+        ApplyMasterVolume();
     }
+
+    private void ApplyMasterVolume()
+    {
+        AudioListener.volume = masterMuted ? 0f : masterVolume;
+    }
+
 
     // -------------------------
     // Music Volume
@@ -57,14 +95,41 @@ public class AudioManager : MonoBehaviour
     public void SetMusicVolume(float value)
     {
         musicVolume = value;
-        ApplyAllVolumes();
+        ApplyMusicVolume();
     }
 
     public void SetMusicMuted(bool muted)
     {
         musicMuted = !muted;
-        ApplyAllVolumes();
+        ApplyMusicVolume();
     }
+
+    private void ApplyMusicVolume()
+    {
+        if (musicSource != null)
+            musicSource.volume = musicMuted ? 0f : musicVolume;
+    }
+
+    public void PlayMusic(AudioClip clip)
+    {
+        if (musicSource == null)
+        {
+            return;
+        }
+
+        AudioClip next = clip != null 
+            ? clip 
+            : defaultMusic;
+
+        if (musicSource.isPlaying && musicSource.clip == next)
+        {
+            return; // Already playing the requested music, don't restart it
+        }
+
+        musicSource.clip = next;
+        musicSource.Play();
+    }
+
 
     // -------------------------
     // SFX Volume
@@ -72,13 +137,19 @@ public class AudioManager : MonoBehaviour
     public void SetSFXVolume(float value)
     {
         sfxVolume = value;
-        ApplyAllVolumes();
+        ApplySfxVolume();
     }
 
     public void SetSFXMuted(bool muted)
     {
         sfxMuted = !muted;
-        ApplyAllVolumes();
+        ApplySfxVolume();
+    }
+
+    private void ApplySfxVolume()
+    {
+        if (sfxSource != null)
+            sfxSource.volume = sfxMuted ? 0f : sfxVolume;
     }
 
     public bool IsSFXMuted()
@@ -91,6 +162,30 @@ public class AudioManager : MonoBehaviour
         if (sfxSource != null && clip != null && !IsSFXMuted())
         {
             sfxSource.PlayOneShot(clip);
+        }
+    }
+
+    public void PlaySFXWithRandomPitch(AudioClip clip)
+    {
+        if (sfxSource != null && clip != null && !IsSFXMuted())
+        {
+            float randomPitch = Random.Range(pitchRange.x, pitchRange.y);
+            sfxSource.pitch = randomPitch;
+            sfxSource.PlayOneShot(clip);
+            sfxSource.pitch = 1f; // Reset pitch after playing
+        }
+    }
+
+    public void PlaySFXPitchVolume(AudioClip clip, float pitch, float volume)
+    {
+        if (sfxSource != null && clip != null && !IsSFXMuted())
+        {
+            sfxSource.pitch = pitch;
+            sfxSource.volume = volume;
+            // Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
+            sfxSource.PlayOneShot(clip, volume);
+            sfxSource.pitch = 1f; // Reset pitch after playing
+            sfxSource.volume = sfxVolume; // Reset volume after playing
         }
     }
 
@@ -114,45 +209,37 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+
     // -------------------------
     // Kneading Volume
     // -------------------------
     public void SetDoughVolume(float value)
     {
         doughVolume = value;
-        ApplyAllVolumes();
+        ApplyDoughVolume();
     }
 
     public void SetDoughMuted(bool muted)
     {
         doughMuted = !muted;
-        ApplyAllVolumes();
+        ApplyDoughVolume();
     }
 
-    public bool IsDoughMuted()
+    private void ApplyDoughVolume()
     {
-        return masterMuted || doughMuted;
-    }
-
-    // -------------------------
-    // Apply Global Volume
-    // -------------------------
-    private void ApplyAllVolumes()
-    {
-        // Master mute affects all audio.
-        AudioListener.volume = masterMuted ? 0f : masterVolume;
-
-        if (musicSource != null)
-        {
-            musicSource.volume = musicMuted ? 0f : musicVolume;
-        }
-        if (sfxSource != null)
-        {
-            sfxSource.volume = sfxMuted ? 0f : sfxVolume;
-        }
         if (doughSource != null)
-        {
             doughSource.volume = doughMuted ? 0f : doughVolume;
+    }
+
+
+    // -------------------------
+    // Scene Detection Music
+    // -------------------------
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == mainMenuScene)
+        {
+            PlayMusic(defaultMusic);
         }
     }
 }
