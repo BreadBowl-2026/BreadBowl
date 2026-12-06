@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using BreadBowl.Bowling;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BreadBowl.Levels
 {
@@ -15,6 +16,7 @@ namespace BreadBowl.Levels
     {
         public LevelOutcome Outcome;
         public int LoavesBowled;
+        public int TotalRolls;
         public float Time;
         public List<ResultStat> Stats;
     }
@@ -52,6 +54,7 @@ namespace BreadBowl.Levels
         private ResultUI resultUI;
         private LevelResult result;
         private int loavesBowled;
+        private int totalRolls;
         private float startTime;
         private int stageIndex;
 
@@ -206,7 +209,6 @@ namespace BreadBowl.Levels
 
         private void StartBowling(Loaf loaf)
         {
-            loavesBowled++;
             currentLoaf = loaf;
             laneUI.Hide();
             MoveCameraTo(launchPoint.CameraView);
@@ -219,6 +221,14 @@ namespace BreadBowl.Levels
 
         private void HandleLaunched()
         {
+            if (currentLoaf.RollsLeft == currentLoaf.MaxRolls)
+            {
+                loavesBowled++;
+            }
+
+            totalRolls++;
+            currentLoaf.UseRoll();
+
             if (stages.Length > 0)
             {
                 stages[stageIndex].RecordRoll();
@@ -262,15 +272,16 @@ namespace BreadBowl.Levels
 
             LevelConstraint violated = FindViolation(loaf);
             bool completed = violated == null && AllGoalsComplete(loaf);
+            BreadShape shape = loaf.Shape;
 
             cameraFollow.enabled = false;
             launcher.gameObject.SetActive(false);
-            Destroy(loaf.gameObject);
+            ReturnOrDiscard(loaf);
             currentLoaf = null;
 
             if (completed)
             {
-                CompleteStage();
+                CompleteStage(shape);
                 yield break;
             }
 
@@ -288,6 +299,28 @@ namespace BreadBowl.Levels
             }
 
             GoToTable(message);
+        }
+
+        private void ReturnOrDiscard(Loaf loaf)
+        {
+            if (loaf.RollsLeft <= 0)
+            {
+                Destroy(loaf.gameObject);
+                return;
+            }
+
+            Rigidbody body = loaf.Body;
+
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+
+            body.isKinematic = true;
+            body.interpolation = RigidbodyInterpolation.None;
+            loaf.transform.SetPositionAndRotation(table.transform.position + Vector3.up, Quaternion.identity);
+            table.Place(loaf);
         }
 
         private LevelConstraint FindViolation(Loaf loaf)
@@ -356,9 +389,10 @@ namespace BreadBowl.Levels
             cameraFollow.transform.SetPositionAndRotation(view.position, view.rotation);
         }
 
-        private void Complete()
+        private void Complete(BreadShape shape)
         {
             result = BuildResult(LevelOutcome.Completed);
+            LevelProgress.RecordCompletion(SceneManager.GetActiveScene().name, totalRolls, shape);
             resultUI.Show(completeMessage, result);
         }
 
@@ -371,11 +405,11 @@ namespace BreadBowl.Levels
             launchPoint = stage.LaunchPoint;
         }
 
-        private void CompleteStage()
+        private void CompleteStage(BreadShape shape)
         {
             if (stageIndex >= stages.Length - 1)
             {
-                Complete();
+                Complete(shape);
                 return;
             }
 
@@ -414,6 +448,7 @@ namespace BreadBowl.Levels
             List<ResultStat> stats = new List<ResultStat>
             {
                 new ResultStat("Loaves bowled", loavesBowled.ToString()),
+                new ResultStat("Attempts", totalRolls.ToString()),
                 new ResultStat("Time", FormatTime(time))
             };
 
@@ -428,6 +463,7 @@ namespace BreadBowl.Levels
             {
                 Outcome = outcome,
                 LoavesBowled = loavesBowled,
+                TotalRolls = totalRolls,
                 Time = time,
                 Stats = stats
             };

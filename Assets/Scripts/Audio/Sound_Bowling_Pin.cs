@@ -8,7 +8,9 @@ public class Sound_Bowling_Pin : MonoBehaviour
 
     [Header("Impact Velocity ranges")]
     [SerializeField] private Vector2 smallImpactVelocityRange = new Vector2(1f, 8f);
+    [SerializeField] private float smallImpactVolumeNerfRatio = 1f;
     [SerializeField] private Vector2 bigImpactVelocityRange = new Vector2(8f, 16f);
+    [SerializeField] private float bigImpactVolumeNerfRatio = 0.5f;
     private float impactVelocity;
     private float impactVolume;
 
@@ -43,13 +45,14 @@ public class Sound_Bowling_Pin : MonoBehaviour
         if (impactVelocity < bigImpactVelocityRange.x)
         {
             impactVolume = Mathf.InverseLerp(smallImpactVelocityRange.x, smallImpactVelocityRange.y, impactVelocity);
+            impactVelocity *= smallImpactVolumeNerfRatio; // nerf the volume bc too loud
             AudioManager.Instance.PlaySFXPitchVolume(smallCollisionSound, pitch, impactVolume);
             return;
         }
 
         // big impact, play big collision sound
         impactVolume = Mathf.InverseLerp(bigImpactVelocityRange.x, bigImpactVelocityRange.y, impactVelocity);
-        impactVolume *= 0.2f; // nerf the volume bc too loud
+        impactVolume *= bigImpactVolumeNerfRatio; // nerf the volume bc too loud
         AudioManager.Instance.PlaySFXPitchVolume(bigCollisionSound, pitch, impactVolume);
     }
 }

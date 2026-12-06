@@ -17,6 +17,7 @@ public class LevelSelect : MonoBehaviour
     [SerializeField] private TMP_Text detailsTitle;
     [SerializeField] private TMP_Text detailsDescription;
     [SerializeField] private Image detailsScreenshot;
+    [SerializeField] private TMP_Text detailsFewestAttempts;
     [SerializeField] private TMP_Text levelCountLabel;
     [SerializeField] private Button startButton;
     [SerializeField] private Button backButton;
@@ -65,6 +66,9 @@ public class LevelSelect : MonoBehaviour
         detailsDescription.text = string.IsNullOrEmpty(selected.Description)
             ? fallbackDescription
             : selected.Description;
+        detailsFewestAttempts.text = LevelProgress.IsCompleted(selected.SceneName)
+            ? "Fewest attempts: " + LevelProgress.FewestAttempts(selected.SceneName)
+            : "Not cleared yet";
         detailsScreenshot.sprite = selected.Screenshot;
         detailsScreenshot.enabled = selected.Screenshot != null;
 
