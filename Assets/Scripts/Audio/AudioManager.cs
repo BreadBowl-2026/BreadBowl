@@ -34,6 +34,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Music")]
     [SerializeField] private AudioClip defaultMusic;
+    [SerializeField] private string mainMenuScene = "MainMenu";
 
 
     private void Awake()
@@ -181,7 +182,7 @@ public class AudioManager : MonoBehaviour
         {
             sfxSource.pitch = pitch;
             sfxSource.volume = volume;
-            Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
+            // Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
             sfxSource.PlayOneShot(clip, volume);
             sfxSource.pitch = 1f; // Reset pitch after playing
             sfxSource.volume = sfxVolume; // Reset volume after playing
@@ -236,7 +237,7 @@ public class AudioManager : MonoBehaviour
     // -------------------------
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "MainMenu")
+        if (scene.name == mainMenuScene)
         {
             PlayMusic(defaultMusic);
         }

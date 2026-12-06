@@ -18,20 +18,13 @@ public class Sound_Bowling_Pin : MonoBehaviour
     [SerializeField] private Vector2 pitchRange = new Vector2(0.1f, 1f);
     private float pitch;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
+        if (AudioManager.Instance == null)
+        {
+            return;
+        }
+        
         pitch = Random.Range(pitchRange.x, pitchRange.y);
 
         impactVelocity = collision.relativeVelocity.magnitude;
