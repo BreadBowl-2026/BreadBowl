@@ -2342,6 +2342,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1288814640}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: a313e3bb77c23b74ca7d379f0b0f2ae8, type: 3}
+    - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: testLoaf
       value: 
       objectReference: {fileID: 0}
@@ -2367,7 +2371,7 @@ PrefabInstance:
       objectReference: {fileID: 1288814640}
     - target: {fileID: 6609003795485935151, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1228
+      value: 1231
       objectReference: {fileID: 0}
     - target: {fileID: 7691499464920539219, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2391,7 +2395,7 @@ PrefabInstance:
       objectReference: {fileID: 61465148}
     - target: {fileID: 8262920621163407642, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1230
+      value: 1233
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

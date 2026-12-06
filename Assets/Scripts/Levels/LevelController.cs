@@ -33,6 +33,9 @@ namespace BreadBowl.Levels
         [Header("Stages")]
         [SerializeField] private LevelStage[] stages;
 
+        [Header("Music")]
+        [SerializeField] private AudioClip music;
+
         [Header("Testing")]
         [SerializeField] private Loaf testLoaf;
 
@@ -121,6 +124,8 @@ namespace BreadBowl.Levels
             }
 
             StartAttempt();
+
+            AudioManager.Instance.PlayMusic(music);
 
             // The intro only plays here, once per level load. Baking more
             // loaves goes back through GoToKitchen and never replays it.

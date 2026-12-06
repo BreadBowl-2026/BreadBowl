@@ -13,7 +13,7 @@ public class Sound_Bowling_Pin : MonoBehaviour
     private float impactVolume;
 
     [Header("Pitch")]
-    [SerializeField] private Vector2 pitchRange = new Vector2(0.5f, 1.5f);
+    [SerializeField] private Vector2 pitchRange = new Vector2(0.1f, 1f);
     private float pitch;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

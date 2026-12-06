@@ -43,9 +43,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d3c806411e173fe4198242ea5e8fef95, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.070680656
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -174,7 +174,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.051659513
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -318,6 +318,7 @@ MonoBehaviour:
   <sfxMuted>k__BackingField: 0
   <doughMuted>k__BackingField: 0
   pitchRange: {x: 0.8, y: 1.2}
+  defaultMusic: {fileID: 8300000, guid: d3c806411e173fe4198242ea5e8fef95, type: 3}
 --- !u!114 &5507907313666070984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -386,7 +387,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.20253187
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0

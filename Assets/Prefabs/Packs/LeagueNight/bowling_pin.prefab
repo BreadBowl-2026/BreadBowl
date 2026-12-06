@@ -156,4 +156,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sound_Bowling_Pin
   smallCollisionSound: {fileID: 8300000, guid: 08d42d95fa627744e8076234ff37a90b, type: 3}
   bigCollisionSound: {fileID: 8300000, guid: ba01b444f1b314c48b1cc9e7d23798e1, type: 3}
-  impactVelocityRange: {x: 1, y: 15}
+  smallImpactVelocityRange: {x: 1, y: 8}
+  bigImpactVelocityRange: {x: 8, y: 16}
+  pitchRange: {x: 0.2, y: 1}

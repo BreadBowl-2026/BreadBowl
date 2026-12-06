@@ -31,6 +31,9 @@ public class AudioManager : MonoBehaviour
     [Header("Randomness")]
     [SerializeField] private Vector2 pitchRange = new Vector2(0.8f, 1.2f);
 
+    [Header("Music")]
+    [SerializeField] private AudioClip defaultMusic;
+
 
     private void Awake()
     {
@@ -90,6 +93,22 @@ public class AudioManager : MonoBehaviour
         musicSource.volume = musicMuted ? 0f : musicVolume;
     }
 
+    public void PlayMusic(AudioClip clip)
+    {
+        if (musicSource != null && !musicMuted)
+        {
+            if (clip != null)
+            {
+                musicSource.clip = clip;
+            }
+            else
+            {
+                musicSource.clip = defaultMusic;
+            }
+            musicSource.Play();
+        }
+    }
+
     // -------------------------
     // SFX Volume
     // -------------------------
@@ -139,6 +158,7 @@ public class AudioManager : MonoBehaviour
         if (sfxSource != null && clip != null && !IsSFXMuted())
         {
             sfxSource.pitch = pitch;
+            sfxSource.volume = volume;
             Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
             sfxSource.PlayOneShot(clip, volume);
             sfxSource.pitch = 1f; // Reset pitch after playing
