@@ -456,7 +456,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5489733798604341392, guid: 228b0422d0189d14eb9cd85bb9064fbe, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.21
+      value: 13.293
       objectReference: {fileID: 0}
     - target: {fileID: 5489733798604341392, guid: 228b0422d0189d14eb9cd85bb9064fbe, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2253,7 +2253,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5489733798604341392, guid: 228b0422d0189d14eb9cd85bb9064fbe, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 13.21
+      value: 13.293
       objectReference: {fileID: 0}
     - target: {fileID: 5489733798604341392, guid: 228b0422d0189d14eb9cd85bb9064fbe, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3137,6 +3137,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2205166933061429792, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: maxLateralOffset
+      value: 2.3
+      objectReference: {fileID: 0}
     - target: {fileID: 2252109593129638877, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -3214,9 +3218,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 619472625}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: b500f61057315c846b3c3596c62d7d43, type: 3}
+    - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: testLoaf
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1639312390030393456, guid: 45932de363147e34cbc422b30bb060e5, type: 3}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: stages.Array.size
       value: 2
