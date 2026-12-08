@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Sound_Bowling_Pin : MonoBehaviour
+public class Bowling_Pin_Sound_Player : MonoBehaviour
 {
     [Header("AudioSource")]
     [SerializeField] private AudioSource pinAudioSource;
