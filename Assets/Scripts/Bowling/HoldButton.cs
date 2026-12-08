@@ -37,20 +37,20 @@ namespace BreadBowl.Bowling
                 return;
             }
 
-            AudioManager.Instance?.PlayContinuousSound(pressedSound);
+            AudioManager.Instance?.PlayContinuousSfx(pressedSound);
             IsHeld = true;
             Pressed?.Invoke();
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            AudioManager.Instance?.StopContinuousSound();
+            AudioManager.Instance?.StopContinuousSfx();
             IsHeld = false;
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            AudioManager.Instance?.StopContinuousSound();
+            AudioManager.Instance?.StopContinuousSfx();
             IsHeld = false;
         }
     }

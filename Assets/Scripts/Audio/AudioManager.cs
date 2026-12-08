@@ -1,14 +1,17 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    [Header("Audio Sources")]
+    [Header("Main Audio Sources")]
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioSource doughSource;
+
+    private Dictionary<AudioSource, float> sfxSources = new();
 
     [Header("Volume")]
     [field: SerializeField, Range(0f, 1f)] 
@@ -68,9 +71,9 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    // -------------------------
+    // --------------------------------------------------------------------------------
     // Master Volume
-    // -------------------------
+    // --------------------------------------------------------------------------------
     public void SetMasterVolume(float value)
     {
         masterVolume = value;
@@ -89,9 +92,9 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    // -------------------------
+    // --------------------------------------------------------------------------------
     // Music Volume
-    // -------------------------
+    // --------------------------------------------------------------------------------
     public void SetMusicVolume(float value)
     {
         musicVolume = value;
@@ -110,30 +113,26 @@ public class AudioManager : MonoBehaviour
             musicSource.volume = musicMuted ? 0f : musicVolume;
     }
 
-    public void PlayMusic(AudioClip clip)
+    public void PlayMusic(AudioClip clip, float volume = 1f)
     {
         if (musicSource == null)
-        {
             return;
-        }
 
         AudioClip next = clip != null 
             ? clip 
             : defaultMusic;
 
         if (musicSource.isPlaying && musicSource.clip == next)
-        {
             return; // Already playing the requested music, don't restart it
-        }
 
         musicSource.clip = next;
         musicSource.Play();
     }
 
 
-    // -------------------------
+    // --------------------------------------------------------------------------------
     // SFX Volume
-    // -------------------------
+    // --------------------------------------------------------------------------------
     public void SetSFXVolume(float value)
     {
         sfxVolume = value;
@@ -149,70 +148,133 @@ public class AudioManager : MonoBehaviour
     private void ApplySfxVolume()
     {
         if (sfxSource != null)
+        {
             sfxSource.volume = sfxMuted ? 0f : sfxVolume;
-    }
 
-    public bool IsSFXMuted()
-    {
-        return masterMuted || sfxMuted;
-    }
-
-    public void PlaySFX(AudioClip clip)
-    {
-        if (sfxSource != null && clip != null && !IsSFXMuted())
-        {
-            sfxSource.PlayOneShot(clip);
+            if (sfxSources != null)
+            {
+                foreach (var entry in sfxSources)
+                {
+                    if (entry.Key != null)
+                    {
+                        entry.Key.volume = sfxMuted ? 0f : (sfxVolume * entry.Value);
+                    }
+                }
+            }
         }
     }
 
-    public void PlaySFXWithRandomPitch(AudioClip clip)
+    // For individual SFX sources 
+    public void RegisterSfxSource(AudioSource source, float volumeMultiplier = 1f)
     {
-        if (sfxSource != null && clip != null && !IsSFXMuted())
+        if (source != null && !sfxSources.ContainsKey(source))
         {
-            float randomPitch = Random.Range(pitchRange.x, pitchRange.y);
-            sfxSource.pitch = randomPitch;
-            sfxSource.PlayOneShot(clip);
-            sfxSource.pitch = 1f; // Reset pitch after playing
+            source.volume = sfxMuted ? 0f : (sfxVolume * source.volume);
+            sfxSources.Add(source, source.volume);
         }
     }
 
-    public void PlaySFXPitchVolume(AudioClip clip, float pitch, float volume)
+    public void UnregisterSfxSource(AudioSource source)
     {
-        if (sfxSource != null && clip != null && !IsSFXMuted())
+        if (source != null && sfxSources.ContainsKey(source))
         {
-            sfxSource.pitch = pitch;
-            sfxSource.volume = volume;
-            // Debug.Log($"Playing SFX: {clip.name} with pitch: {sfxSource.pitch} and volume: {sfxSource.volume}");
-            sfxSource.PlayOneShot(clip, volume);
-            sfxSource.pitch = 1f; // Reset pitch after playing
-            sfxSource.volume = sfxVolume; // Reset volume after playing
+            sfxSources.Remove(source);
         }
     }
 
-    public void PlayContinuousSound(AudioClip clip)
-    {
-        if (sfxSource != null && clip != null && !IsSFXMuted())
+    public void PlaySfx(
+        AudioClip clip,
+        AudioSource source = null,
+        float pitch = 1f,
+        float volume = 1f)
+    {            
+        if (clip == null)
         {
-            sfxSource.clip = clip;
-            sfxSource.loop = true;
+            Debug.LogWarning("No sfx clip assigned.");
+            return;
+        }
+
+        if (source == null)
+        {
+            Debug.Log("No AudioSource provided. Using default sfxSource.");
+            source = sfxSource;
+        }
+
+        if (!sfxMuted)
+        {
+            source.pitch = pitch;
+            source.PlayOneShot(clip, volume);
+        }
+    }
+
+    public void PlaySfxRandomPitch(
+        AudioClip clip,
+        AudioSource source = null,
+        float volume = 1f)
+    {
+        if (clip == null)
+        {
+            Debug.LogWarning("No sfx clip assigned.");
+            return;
+        }
+
+        if (source == null)
+        {
+            Debug.Log("No AudioSource provided. Using default sfxSource.");
+            source = sfxSource;
+        }
+
+        if (!sfxMuted)
+        {
+            source.pitch = Random.Range(pitchRange.x, pitchRange.y);
+            source.PlayOneShot(clip, volume);
+        }
+    }
+
+    public void PlayContinuousSfx(
+        AudioClip clip,
+        AudioSource source = null,
+        float volume = 1f)
+    {
+        if (clip == null)
+        {
+            Debug.LogWarning("No sfx clip assigned.");
+            return;
+        }
+
+        if (source == null)
+        {
+            Debug.LogWarning("No AudioSource provided. Using default sfxSource.");
+            source = sfxSource;
+        }
+
+        if (!sfxMuted)
+        {
+            source.clip = clip;
+            source.volume = volume;
+            source.loop = true;
             sfxSource.Play();
         }
     }
 
-    public void StopContinuousSound()
+    public void StopContinuousSfx(
+        AudioSource source = null)
     {
-        if (sfxSource != null) 
+        if (source == null)
         {
-            sfxSource.Stop();
-            sfxSource.loop = false;
-            sfxSource.clip = null;
+            Debug.LogWarning("No AudioSource provided. Using default sfxSource.");
+            source = sfxSource;
         }
+
+        source.Stop();
+        source.loop = false;
+        source.clip = null;
     }
 
 
-    // -------------------------
-    // Kneading Volume
-    // -------------------------
+    // --------------------------------------------------------------------------------
+    // Dough Volume
+    // --------------------------------------------------------------------------------
     public void SetDoughVolume(float value)
     {
         doughVolume = value;
@@ -232,9 +294,9 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    // -------------------------
+    // --------------------------------------------------------------------------------
     // Scene Detection Music
-    // -------------------------
+    // --------------------------------------------------------------------------------
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == mainMenuScene)
@@ -242,4 +304,5 @@ public class AudioManager : MonoBehaviour
             PlayMusic(defaultMusic);
         }
     }
+
 }

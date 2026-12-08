@@ -149,7 +149,6 @@ namespace BreadBowl.Bowling
         {
             if (launcher != null && !launcher.HasLaunched)
             {
-                AudioManager.Instance?.PlaySFX(launchSound);
                 launcher.Launch();
             }
         }

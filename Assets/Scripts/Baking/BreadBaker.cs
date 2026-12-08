@@ -201,7 +201,7 @@ public class BreadBaker : MonoBehaviour
         startButton.gameObject.SetActive(false);
         takeOutButton.gameObject.SetActive(true);
 
-        AudioManager.Instance?.PlayContinuousSound(ovenTickingSound);
+        AudioManager.Instance?.PlayContinuousSfx(ovenTickingSound);
 
         bakingCoroutine = StartCoroutine(Bake());
         Started?.Invoke();
@@ -327,7 +327,7 @@ public class BreadBaker : MonoBehaviour
         isBaking = false;
         bakingCoroutine = null;
 
-        AudioManager.Instance?.StopContinuousSound();
+        AudioManager.Instance?.StopContinuousSfx();
         PlayOvenDingSound();
 
         if (ovenDoor == null)
@@ -370,7 +370,7 @@ public class BreadBaker : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance.PlaySFX(ovenDingSound);
+        AudioManager.Instance.PlaySfx(ovenDingSound);
     }
 
     void ChangeShape(float progress)
