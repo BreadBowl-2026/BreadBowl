@@ -13,7 +13,8 @@ namespace BreadBowl.Bowling
         private AudioClip randomLaunchSound;
 
         [Header("Collision")]
-        [SerializeField] private AudioClip collisionSound;
+        [SerializeField] private AudioClip[] collisionSounds;
+        private AudioClip randomCollisionSound;
         [SerializeField] private float minImpactVelocity = 0.5f;
         [SerializeField] private float minSoundInterval = 0.2f;
 
@@ -85,7 +86,8 @@ namespace BreadBowl.Bowling
             if (Time.time < lastSoundTime + minSoundInterval)
                 return;
 
-            AudioManager.Instance?.PlaySfxRandomPitch(collisionSound, loafAudioSource);
+            randomCollisionSound = collisionSounds[Random.Range(0, collisionSounds.Length)];
+            AudioManager.Instance?.PlaySfxRandomPitch(randomCollisionSound, loafAudioSource);
 
             lastSoundTime = Time.time;
         }
