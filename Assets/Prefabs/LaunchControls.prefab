@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &1407688224937110578
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &1840628993934635008
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,7 +589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &2079505588291512648
 GameObject:
   m_ObjectHideFlags: 0
@@ -740,7 +740,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &2267380607488451075
 GameObject:
   m_ObjectHideFlags: 0
@@ -1028,7 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &3425304268889973186
 GameObject:
   m_ObjectHideFlags: 0
@@ -1366,7 +1366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &3927614156928173917
 GameObject:
   m_ObjectHideFlags: 0
@@ -1720,7 +1720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &5418180788541872065
 GameObject:
   m_ObjectHideFlags: 0
@@ -2784,10 +2784,13 @@ MonoBehaviour:
   gaugeSpeed: 0.9
   maxLaunchSpeed: 20
   alignLaunchToSlope: 1
+  launchMode: 2
+  spinMode: 2
+  topSpin: 0
+  sideSpin: 0
   snapToGround: 1
   snapLift: 1
   snapMaxDistance: 10
-  resetKey: 32
 --- !u!1 &8398662502687114601
 GameObject:
   m_ObjectHideFlags: 0
@@ -2938,7 +2941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &8509089940568074439
 GameObject:
   m_ObjectHideFlags: 0

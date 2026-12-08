@@ -182,63 +182,20 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public void PlaySfx(AudioClip clip)
+    {
+        PlaySfx(clip, sfxSource);
+    }        
+
     public void PlaySfx(
         AudioClip clip,
-        AudioSource source = null,
+        AudioSource source,
         float pitch = 1f,
-        float volume = 1f)
+        float volumeMultiplier = 1f)
     {            
         if (clip == null)
         {
-            Debug.LogWarning("No sfx clip assigned.");
-            return;
-        }
-
-        if (source == null)
-        {
-            Debug.Log("No AudioSource provided. Using default sfxSource.");
-            source = sfxSource;
-        }
-
-        if (!sfxMuted)
-        {
-            source.pitch = pitch;
-            source.PlayOneShot(clip, volume);
-        }
-    }
-
-    public void PlaySfxRandomPitch(
-        AudioClip clip,
-        AudioSource source = null,
-        float volume = 1f)
-    {
-        if (clip == null)
-        {
-            Debug.LogWarning("No sfx clip assigned.");
-            return;
-        }
-
-        if (source == null)
-        {
-            Debug.Log("No AudioSource provided. Using default sfxSource.");
-            source = sfxSource;
-        }
-
-        if (!sfxMuted)
-        {
-            source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-            source.PlayOneShot(clip, volume);
-        }
-    }
-
-    public void PlayContinuousSfx(
-        AudioClip clip,
-        AudioSource source = null,
-        float volume = 1f)
-    {
-        if (clip == null)
-        {
-            Debug.LogWarning("No sfx clip assigned.");
+            Debug.LogError("No sfx clip assigned.");
             return;
         }
 
@@ -250,15 +207,68 @@ public class AudioManager : MonoBehaviour
 
         if (!sfxMuted)
         {
+            source.pitch = pitch;
+            source.PlayOneShot(clip, sfxVolume * volumeMultiplier);
+        }
+    }
+
+    // random pitch needs their own source to not mess up sfxSource
+    public void PlaySfxRandomPitch(
+        AudioClip clip,
+        AudioSource source,
+        float volumeMultiplier = 1f)
+    {
+        if (clip == null || source == null)
+        {
+            Debug.LogError("No sfx clip / source assigned.");
+            return;
+        }
+
+        if (!sfxMuted)
+        {
+            source.pitch = Random.Range(pitchRange.x, pitchRange.y);
+            source.PlayOneShot(clip, sfxVolume * volumeMultiplier);
+        }
+    }
+
+    public void PlayContinuousSfx(AudioClip clip)
+    {
+        PlayContinuousSfx(clip, sfxSource);
+    }
+
+    public void PlayContinuousSfx(
+        AudioClip clip,
+        AudioSource source,
+        float volumeMultiplier = 1f)
+    {
+        if (clip == null)
+        {
+            Debug.LogError("No sfx clip assigned.");
+            return;
+        }
+
+        if (source == null)
+        {
+            Debug.LogWarning("No AudioSource provided. Using default sfxSource.");
+            source = sfxSource;
+            volumeMultiplier = 1f; // Reset volumeMultiplier to 1 for default sfxSource
+        }
+
+        if (!sfxMuted)
+        {
             source.clip = clip;
-            source.volume = volume;
+            source.volume = sfxVolume * volumeMultiplier;
             source.loop = true;
             sfxSource.Play();
         }
     }
 
-    public void StopContinuousSfx(
-        AudioSource source = null)
+    public void StopContinuousSfx()
+    {
+        StopContinuousSfx(sfxSource);
+    }
+
+    public void StopContinuousSfx(AudioSource source)
     {
         if (source == null)
         {

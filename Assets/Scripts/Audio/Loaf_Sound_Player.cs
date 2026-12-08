@@ -33,35 +33,6 @@ namespace BreadBowl.Bowling
             }
         }
 
-        void OnEnabled()
-        {
-            if (breadLauncher != null)
-                breadLauncher.Launched += PlayLaunchSound;
-        }
-
-        void OnDisable()
-        {
-            if (breadLauncher != null)
-                breadLauncher.Launched -= PlayLaunchSound;
-        }
-
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
-
-        private void PlayLaunchSound()
-        {
-            Debug.LogError("Playing launch sound");
-            AudioManager.Instance?.PlaySfx(launchSound, loafAudioSource);
-        }
 
         private void OnCollisionEnter(Collision collision)
         {
