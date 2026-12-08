@@ -54,10 +54,6 @@ public class BreadBaker : MonoBehaviour
     public event System.Action Started;
     public event System.Action Finished;
 
-    [Header("Audio")]
-    [SerializeField] private AudioClip ovenTickingSound;
-    [SerializeField] private AudioClip ovenDingSound;
-
     public Mesh BakedMesh => doughMesh;
     public Material BakedMaterial => doughMaterial;
 
