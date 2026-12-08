@@ -1871,7 +1871,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c287d4c08b67a9d4ebd1e44ae5c7489e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.HoldButton
-  pressedSound: {fileID: 0}
+  pressedSound: {fileID: 8300000, guid: b67fdcc04254d2d4fb462afa6331544a, type: 3}
 --- !u!1 &5456834451013091063
 GameObject:
   m_ObjectHideFlags: 0
@@ -2638,6 +2638,8 @@ GameObject:
   - component: {fileID: 5552437053990740022}
   - component: {fileID: 7130063255522475263}
   - component: {fileID: 8367175233353936688}
+  - component: {fileID: 7520466500029848537}
+  - component: {fileID: 3881807585435313296}
   m_Layer: 5
   m_Name: LaunchControls
   m_TagString: Untagged
@@ -2758,7 +2760,6 @@ MonoBehaviour:
   middlePowerColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   highPowerColor: {r: 1, g: 0.2, b: 0.15, a: 1}
   controlsGroup: {fileID: 8571628478557829954}
-  launchSound: {fileID: 0}
 --- !u!114 &8367175233353936688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2791,6 +2792,124 @@ MonoBehaviour:
   snapToGround: 1
   snapLift: 1
   snapMaxDistance: 10
+--- !u!114 &7520466500029848537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7737581304953704053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a6f5a215e419b43a429e1e6a0fff86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bread_Launcher_Sound_Player
+  breadLauncher: {fileID: 8367175233353936688}
+  launcherAudioSource: {fileID: 3881807585435313296}
+  launchSounds:
+  - {fileID: 8300000, guid: d46323e22e74e46baa241cbf48c85671, type: 3}
+  - {fileID: 8300000, guid: 7ac4b7e96788e144da0ffa96efa77c84, type: 3}
+  - {fileID: 8300000, guid: 8df3e6ecd725bb642b7ad91dc85340cb, type: 3}
+  - {fileID: 8300000, guid: ea26b1f562ae81444921c49fa1818126, type: 3}
+  - {fileID: 8300000, guid: 0e97e35ef0959ec4cb8307b1b2c861b9, type: 3}
+  - {fileID: 8300000, guid: fe0b1f9aeb45b41b089175aeeabd5d95, type: 3}
+--- !u!82 &3881807585435313296
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7737581304953704053}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8398662502687114601
 GameObject:
   m_ObjectHideFlags: 0

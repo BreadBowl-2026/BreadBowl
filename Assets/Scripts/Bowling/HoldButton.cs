@@ -22,6 +22,7 @@ namespace BreadBowl.Bowling
 
         private void OnDisable()
         {
+            AudioManager.Instance?.StopContinuousSfx();
             IsHeld = false;
         }
 

@@ -33,6 +33,34 @@ namespace BreadBowl.Bowling
             }
         }
 
+        void OnEnable()
+        {
+            if (breadLauncher == null)
+            {
+                Debug.LogError("BreadLauncher reference is not assigned.");
+                return;
+            }
+
+            breadLauncher.Launched += PlayLaunchSound;
+        }
+
+        void OnDisable()
+        {
+            if (breadLauncher == null)
+            {
+                Debug.LogError("BreadLauncher reference is not assigned.");
+                return;
+            }
+                
+            breadLauncher.Launched -= PlayLaunchSound;
+        }
+
+
+        private void PlayLaunchSound()
+        {
+            Debug.LogError("Playing launch sound");
+            AudioManager.Instance?.PlaySfx(launchSound, loafAudioSource);
+        }
 
         private void OnCollisionEnter(Collision collision)
         {

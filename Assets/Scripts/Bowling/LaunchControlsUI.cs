@@ -33,7 +33,6 @@ namespace BreadBowl.Bowling
         [SerializeField] private Color middlePowerColor = Color.yellow;
         [SerializeField] private Color highPowerColor = Color.red;
         [SerializeField] private CanvasGroup controlsGroup;
-        [SerializeField] private AudioClip launchSound;
 
         private Image powerFillImage;
 
