@@ -7,6 +7,9 @@ namespace BreadBowl.Levels
     public class BoostGate : MonoBehaviour
     {
         [SerializeField] private float boost = 50f;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource boostAudioSource;
         [SerializeField] private AudioClip boostSound;
 
         private void OnTriggerEnter(Collider other)
@@ -23,7 +26,7 @@ namespace BreadBowl.Levels
                 : transform.forward;
 
             body.AddForce(direction * boost, ForceMode.VelocityChange);
-            AudioManager.Instance?.PlaySFX(boostSound);
+            AudioManager.Instance?.PlaySfx(boostSound, boostAudioSource);
         }
     }
 }

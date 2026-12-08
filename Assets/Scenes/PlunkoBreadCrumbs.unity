@@ -1599,6 +1599,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 37511287}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: fc64fcb6a7c92ab47916420955f15c4c, type: 3}
+    - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: testLoaf
       value: 
       objectReference: {fileID: 0}
