@@ -229,4 +229,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Levels.DartsGoal
   MaxScore: 10
   targetCenter: {fileID: 8587432875639377648}
-  targetRadius: 0.5
+  targetRadius: 3
+  scoreSounds:
+  - minScore: 9
+    clip: {fileID: 8300000, guid: 7bc7e0a73b016844a8e889267f1e612d, type: 3}
+  - minScore: 7
+    clip: {fileID: 8300000, guid: cc376087e5520ff48a3d8d644af674d6, type: 3}
+  - minScore: 5
+    clip: {fileID: 8300000, guid: ae6a193964c46e44f9b7e36cc67dc7d1, type: 3}
+  - minScore: 3
+    clip: {fileID: 8300000, guid: 5eb650bb353fbb44ca46989c0cc70cf2, type: 3}
+  - minScore: 0
+    clip: {fileID: 8300000, guid: fc1e8d6ce59239846a5b102f98acdd11, type: 3}

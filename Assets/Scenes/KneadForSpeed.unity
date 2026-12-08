@@ -801,6 +801,10 @@ PrefabInstance:
       propertyPath: boost
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 1544207336454552015, guid: 12db5729c84ee804f9ba823c508b217c, type: 3}
+      propertyPath: boostSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0cfb5288d0e1fb74da3bf43b305c0b33, type: 3}
     - target: {fileID: 4723098089484704549, guid: 12db5729c84ee804f9ba823c508b217c, type: 3}
       propertyPath: m_Name
       value: finish-gate
@@ -1686,6 +1690,10 @@ PrefabInstance:
       propertyPath: boost
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 1544207336454552015, guid: 12db5729c84ee804f9ba823c508b217c, type: 3}
+      propertyPath: boostSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0cfb5288d0e1fb74da3bf43b305c0b33, type: 3}
     - target: {fileID: 4723098089484704549, guid: 12db5729c84ee804f9ba823c508b217c, type: 3}
       propertyPath: m_Name
       value: boost-gate
@@ -2064,6 +2072,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 36422468}
+    - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: 93c85fa768c0e2e418ff7be9df88e723, type: 3}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: testLoaf
       value: 

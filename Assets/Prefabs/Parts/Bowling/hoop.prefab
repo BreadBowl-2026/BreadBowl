@@ -13,11 +13,19 @@ PrefabInstance:
       value: ShootingStars
       objectReference: {fileID: 0}
     - target: {fileID: 3767679724797811858, guid: 1700d7982cb4dbb46832e0c2aa0d578e, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3767679724797811858, guid: 1700d7982cb4dbb46832e0c2aa0d578e, type: 3}
       propertyPath: ClampVelocityModule.x.scalar
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 4120655065738945671, guid: 1700d7982cb4dbb46832e0c2aa0d578e, type: 3}
       propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120655065738945671, guid: 1700d7982cb4dbb46832e0c2aa0d578e, type: 3}
+      propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5255699140629324797, guid: 1700d7982cb4dbb46832e0c2aa0d578e, type: 3}
@@ -212,3 +220,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   parent: {fileID: 0}
   vfx: {fileID: 1246856615785345754}
+  sparkleSound: {fileID: 8300000, guid: e231a8eaa993e6f468ef4374f0e684be, type: 3}
