@@ -7306,6 +7306,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 57e4bd2b8c3c74b04860db1ab74a4ad4, type: 2}
+    - target: {fileID: 5800033498350754290, guid: 648f83204a77d4d3ba1d0e8ff209e9cf, type: 3}
+      propertyPath: breadBaker
+      value: 
+      objectReference: {fileID: 7152248098376229150}
     - target: {fileID: 6186793201584142568, guid: 648f83204a77d4d3ba1d0e8ff209e9cf, type: 3}
       propertyPath: m_Name
       value: Oven

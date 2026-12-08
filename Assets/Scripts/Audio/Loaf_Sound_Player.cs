@@ -9,61 +9,72 @@ namespace BreadBowl.Bowling
         [SerializeField] private AudioSource loafAudioSource;
 
         [Header("Launch")]
-        [SerializeField] private AudioClip launchSound;
+        [SerializeField] private AudioClip[] launchSounds;
+        private AudioClip randomLaunchSound;
 
         [Header("Collision")]
         [SerializeField] private AudioClip collisionSound;
-        [SerializeField] private float minImpactVelocity = 1f;
+        [SerializeField] private float minImpactVelocity = 0.5f;
         [SerializeField] private float minSoundInterval = 0.2f;
 
         private float lastSoundTime;
 
 
-        void Awake()
+        void OnEnable()
         {
             if (AudioManager.Instance == null)
             {
                 Debug.LogError("AudioManager instance not found.");
+                return;
             }
-
-            loafAudioSource = GetComponent<AudioSource>();
-            if (loafAudioSource == null)
-            {
-                Debug.LogWarning("No AudioSource found on loaf.");
-            }
-        }
-
-        void OnEnable()
-        {
             if (breadLauncher == null)
             {
                 Debug.LogError("BreadLauncher reference is not assigned.");
                 return;
             }
 
+            AudioManager.Instance.RegisterSfxSource(loafAudioSource);
+            //breadLauncher = FindFirstObjectByType<BreadLauncher>();
             breadLauncher.Launched += PlayLaunchSound;
         }
 
         void OnDisable()
         {
-            if (breadLauncher == null)
+            if (AudioManager.Instance != null)
             {
-                Debug.LogError("BreadLauncher reference is not assigned.");
-                return;
+                AudioManager.Instance.UnregisterSfxSource(loafAudioSource);
             }
-                
-            breadLauncher.Launched -= PlayLaunchSound;
+            if (breadLauncher != null)
+            {
+                breadLauncher.Launched -= PlayLaunchSound;
+            }
         }
 
-
+        // I can't figure out how to get the refence of the BreadLauncher.Launched to work.
+        // For now, the launch sound is played from BreadLauncher, not Loaf.
         private void PlayLaunchSound()
         {
-            Debug.LogError("Playing launch sound");
-            AudioManager.Instance?.PlaySfx(launchSound, loafAudioSource);
+            if (AudioManager.Instance == null)
+            {
+                Debug.Log("AudioManager instance not found.");
+                return;
+            }
+            if (launchSounds == null || launchSounds.Length == 0)
+            {
+                Debug.Log("No launch sounds assigned.");
+                return;
+            }
+
+            Debug.Log("Playing launch sound.");
+            randomLaunchSound = launchSounds[Random.Range(0, launchSounds.Length)];
+            AudioManager.Instance?.PlaySfxRandomPitch(randomLaunchSound, loafAudioSource);
         }
 
         private void OnCollisionEnter(Collision collision)
         {
+            if (AudioManager.Instance == null) 
+                return;
+
             float impactVelocity = collision.relativeVelocity.magnitude;
 
             // not fast enough to make a sound
@@ -72,9 +83,6 @@ namespace BreadBowl.Bowling
 
             // not enough time has passed since the last sound
             if (Time.time < lastSoundTime + minSoundInterval)
-                return;
-
-            if (collisionSound == null)
                 return;
 
             AudioManager.Instance?.PlaySfxRandomPitch(collisionSound, loafAudioSource);

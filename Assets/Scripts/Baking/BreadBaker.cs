@@ -201,8 +201,6 @@ public class BreadBaker : MonoBehaviour
         startButton.gameObject.SetActive(false);
         takeOutButton.gameObject.SetActive(true);
 
-        AudioManager.Instance?.PlayContinuousSfx(ovenTickingSound);
-
         bakingCoroutine = StartCoroutine(Bake());
         Started?.Invoke();
     }
@@ -327,9 +325,6 @@ public class BreadBaker : MonoBehaviour
         isBaking = false;
         bakingCoroutine = null;
 
-        AudioManager.Instance?.StopContinuousSfx();
-        PlayOvenDingSound();
-
         if (ovenDoor == null)
             ovenDoor = FindFirstObjectByType<OvenDoor>();
 
@@ -354,23 +349,6 @@ public class BreadBaker : MonoBehaviour
         }
 
         Finished?.Invoke();
-    }
-
-    void PlayOvenDingSound()
-    {
-        if (ovenDingSound == null)
-        {
-            Debug.Log("No button sound assigned.");
-            return;
-        }
-
-        if (AudioManager.Instance == null)
-        {
-            Debug.Log("AudioManager instance not found.");
-            return;
-        }
-
-        AudioManager.Instance.PlaySfx(ovenDingSound);
     }
 
     void ChangeShape(float progress)

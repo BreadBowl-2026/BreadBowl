@@ -10,32 +10,31 @@ public class Sound_Bowling_Pin : MonoBehaviour
     [SerializeField] private AudioClip bigCollisionSound;
 
     [Header("Impact Velocity ranges")]
-    [SerializeField] private Vector2 smallImpactVelocityRange = new Vector2(1f, 8f);
+    [SerializeField] private Vector2 smallImpactVelocityRange = new Vector2(1f, 7f);
     [SerializeField] private float smallImpactVolumeNerfRatio = 1f;
-    [SerializeField] private Vector2 bigImpactVelocityRange = new Vector2(8f, 16f);
+    [SerializeField] private Vector2 bigImpactVelocityRange = new Vector2(7f, 15f);
     [SerializeField] private float bigImpactVolumeNerfRatio = 0.5f;
     private float impactVelocity;
     private float impactVolume;
 
-    [Header("Pitch")]
-    [SerializeField] private Vector2 pitchRange = new Vector2(0.8f, 1.2f);
-    private float pitch;
-
 
     private void OnEnable()
     {
-        if (AudioManager.Instance == null) 
+        if (AudioManager.Instance == null)
+        {
+            Debug.LogError("AudioManager instance not found.");
             return;
-        
-        AudioManager.Instance.RegisterSfxSource(pinAudioSource, pinAudioSource.volume);
+        }
+
+        AudioManager.Instance.RegisterSfxSource(pinAudioSource);
     }
 
     private void OnDisable()
     {
-        if (AudioManager.Instance == null) 
-            return;
-
-        AudioManager.Instance.UnregisterSfxSource(pinAudioSource);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.UnregisterSfxSource(pinAudioSource);
+        }
     }
 
 
@@ -44,8 +43,6 @@ public class Sound_Bowling_Pin : MonoBehaviour
         if (AudioManager.Instance == null) 
             return;
         
-        pitch = Random.Range(pitchRange.x, pitchRange.y);
-
         impactVelocity = collision.relativeVelocity.magnitude;
 
         // too small impact, don't play any sound
@@ -58,24 +55,18 @@ public class Sound_Bowling_Pin : MonoBehaviour
         if (impactVelocity < bigImpactVelocityRange.x)
         {
             impactVolume = Mathf.InverseLerp(smallImpactVelocityRange.x, smallImpactVelocityRange.y, impactVelocity);
-            impactVolume *= smallImpactVolumeNerfRatio; // nerf the volume bc too loud
-            AudioManager.Instance.PlaySfx(
+            AudioManager.Instance.PlaySfxRandomPitch(
                 smallCollisionSound,
                 pinAudioSource,
-                pitch, 
-                impactVolume
-            );
+                smallImpactVolumeNerfRatio);
             return;
         }
 
         // big impact, play big collision sound
         impactVolume = Mathf.InverseLerp(bigImpactVelocityRange.x, bigImpactVelocityRange.y, impactVelocity);
-        impactVolume *= bigImpactVolumeNerfRatio; // nerf the volume bc too loud
-        AudioManager.Instance.PlaySfx(
+        AudioManager.Instance.PlaySfxRandomPitch(
             bigCollisionSound,
             pinAudioSource,
-            pitch, 
-            impactVolume
-        );
+            bigImpactVolumeNerfRatio);
     }
 }

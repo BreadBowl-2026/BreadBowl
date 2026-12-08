@@ -181,7 +181,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.Bowling.Loaf_Sound_Player
   breadLauncher: {fileID: 8367175233353936688, guid: 9a81a4fc094de7344b050c717c296113, type: 3}
   loafAudioSource: {fileID: -5986813636689873890}
-  launchSound: {fileID: 8300000, guid: d46323e22e74e46baa241cbf48c85671, type: 3}
+  launchSounds:
+  - {fileID: 8300000, guid: d46323e22e74e46baa241cbf48c85671, type: 3}
+  - {fileID: 8300000, guid: 7ac4b7e96788e144da0ffa96efa77c84, type: 3}
+  - {fileID: 8300000, guid: 8df3e6ecd725bb642b7ad91dc85340cb, type: 3}
+  - {fileID: 8300000, guid: ea26b1f562ae81444921c49fa1818126, type: 3}
+  - {fileID: 8300000, guid: 0e97e35ef0959ec4cb8307b1b2c861b9, type: 3}
+  - {fileID: 8300000, guid: fe0b1f9aeb45b41b089175aeeabd5d95, type: 3}
   collisionSound: {fileID: 8300000, guid: 7b9475a07d5902544a408b3f8b9d719f, type: 3}
   minImpactVelocity: 1
   minSoundInterval: 0.2

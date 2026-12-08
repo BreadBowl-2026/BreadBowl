@@ -2224,6 +2224,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 971586386}
+    - target: {fileID: 1910527510263071284, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2252109593129638877, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2350,7 +2354,7 @@ PrefabInstance:
       objectReference: {fileID: 1288814640}
     - target: {fileID: 6609003795485935151, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1381
+      value: 1444
       objectReference: {fileID: 0}
     - target: {fileID: 7691499464920539219, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2374,7 +2378,7 @@ PrefabInstance:
       objectReference: {fileID: 61465148}
     - target: {fileID: 8262920621163407642, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_VersionIndex
-      value: 1383
+      value: 1446
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8258,7 +8262,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2078431144}
+  - {fileID: 1823139126}
   - {fileID: 1570263741}
   - {fileID: 1159053771}
   - {fileID: 2070216075}
-  - {fileID: 1823139126}

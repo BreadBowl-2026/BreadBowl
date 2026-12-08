@@ -41,7 +41,7 @@ namespace BreadBowl
 
         public void Confirm()
         {
-            Debug.Log("Bread shape choice: " + selected.Shape.DisplayName);
+            //Debug.Log("Bread shape choice: " + selected.Shape.DisplayName);
 
             if (selected == null)
             {
