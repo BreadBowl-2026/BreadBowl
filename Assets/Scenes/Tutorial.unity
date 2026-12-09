@@ -4403,6 +4403,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 957729438}
     - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: 311fbc8618113c0488ebdcb9f9924149, type: 3}
+    - target: {fileID: 4808669429704497339, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: completeMessage
       value: Tutorial Complete
       objectReference: {fileID: 0}
@@ -5997,10 +6001,6 @@ MonoBehaviour:
     the diagonal arrows or Q/E to change the launch angle. Use the arrows on the
     right or your arrow keys to rotate your bread ball. Press Launch or SPACE to
     send your bread flying!
-  kneadAgainButton: {fileID: 0}
-  changeShapeButton: {fileID: 0}
-  kneadAgainBakingButton: {fileID: 0}
-  kneadAgainShowcaseButton: {fileID: 0}
 --- !u!1001 &1409229812
 PrefabInstance:
   m_ObjectHideFlags: 0

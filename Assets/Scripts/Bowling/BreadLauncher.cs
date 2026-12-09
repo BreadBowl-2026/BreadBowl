@@ -174,6 +174,7 @@ namespace BreadBowl.Bowling
             ball.AddTorque(direction * (sideSpin * Power), spinMode);
 
             Launched?.Invoke();
+            AudioManager.Instance?.StopContinuousSfx(); // stop orientating sound if held
         }
 
         public void ResetLaunch()

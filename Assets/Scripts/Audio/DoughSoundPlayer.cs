@@ -4,21 +4,16 @@ using System.Collections;
 
 public class DoughSoundPlayer : MonoBehaviour
 {
-    [Header("Audio")]
-    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource doughAudioSource;
+
+    [Header("Audio clips")]
     [SerializeField] private AudioClip[] kneadingSounds;
+    [SerializeField] private AudioClip[] foldingSounds;
+    [SerializeField] private AudioClip[] rotatingSounds;
 
     [Header("Timing")]
-    [SerializeField] private float soundDuration = 0.5f;
-    [SerializeField] private float soundGracePeriod = 0.1f;
+    [SerializeField] private float minSoundDuration = 0.2f;
     private float nextSoundTime;
-    private float lastSoundTime;
-
-    [Header("Fade")]
-    [SerializeField] private float fadeInDuration = 0.1f;
-    [SerializeField] private float fadeOutDuration = 0.1f;
-    [SerializeField] private float targetVolume = 1f;
-    private Coroutine fadeCoroutine;
 
     private InputAction rotateCCWAction;
     private InputAction rotateCWAction;
@@ -42,144 +37,61 @@ public class DoughSoundPlayer : MonoBehaviour
         pressRow4Action = InputSystem.actions.FindAction("Knead/PressRow4", true);
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (IsKneading())
-        {
-            lastSoundTime = Time.time;
-            RegisterKnead();
-        }
-        // not kneading = stop sound
-        else if (Time.time - lastSoundTime > soundGracePeriod)
-        {
-            FadeOut();
-        }
+        rotateCCWAction.performed += OnRotate;
+        rotateCWAction.performed += OnRotate;
+
+        foldGrabAction.performed += OnFold;
+
+        palmAction.performed += OnKnead;
+        pressRow1Action.performed += OnKnead;
+        pressRow2Action.performed += OnKnead;
+        pressRow3Action.performed += OnKnead;
+        pressRow4Action.performed += OnKnead;
     }
 
-    private bool IsKneading()
+    private void OnDisable()
     {
-        if (palmAction.IsPressed() || 
-            pressRow1Action.IsPressed() || pressRow2Action.IsPressed() || 
-            pressRow3Action.IsPressed() || pressRow4Action.IsPressed()
-            )
-            return true;
-        return false;
+        rotateCCWAction.performed -= OnRotate;
+        rotateCWAction.performed -= OnRotate;
+        foldGrabAction.performed -= OnFold;
+        palmAction.performed -= OnKnead;
+        pressRow1Action.performed -= OnKnead;
+        pressRow2Action.performed -= OnKnead;
+        pressRow3Action.performed -= OnKnead;
+        pressRow4Action.performed -= OnKnead;
     }
 
-    private void RegisterKnead()
+
+    private void OnKnead(InputAction.CallbackContext context)
     {
+        PlayRandomSound(kneadingSounds);
+    }
+
+    private void OnFold(InputAction.CallbackContext context)
+    {
+        PlayRandomSound(foldingSounds);
+    }
+
+    private void OnRotate(InputAction.CallbackContext context)
+    {
+        PlayRandomSound(rotatingSounds);
+    }
+
+    private void PlayRandomSound(AudioClip[] sounds)
+    {
+        if (sounds == null || sounds.Length == 0 || doughAudioSource == null || 
+            AudioManager.Instance == null || AudioManager.Instance.doughMuted)
+            return;
+
         // can it play a new sound yet?
         if (Time.time < nextSoundTime) 
             return;
-        
-        // is sfx and kneading muted
-        if (AudioManager.Instance == null || AudioManager.Instance.doughMuted)
-            return;
 
-        PlayRandomKneadingSound();
+        AudioClip clip = sounds[Random.Range(0, sounds.Length)];
+        AudioManager.Instance?.PlaySfxRandomPitch(clip, doughAudioSource);
 
-        // wait period the next sound can play
-        nextSoundTime = Time.time + soundDuration;
+        nextSoundTime = Time.time + minSoundDuration;
     }
-
-    private void PlayRandomKneadingSound()
-    {
-        if (kneadingSounds == null || kneadingSounds.Length == 0 ||
-            audioSource == null)
-            return;
-
-        AudioClip clip = kneadingSounds[
-            Random.Range(0, kneadingSounds.Length)
-        ];
-
-        //// Cancel an existing fade.
-        //if (fadeCoroutine != null)
-        //    StopCoroutine(fadeCoroutine);
-
-        audioSource.clip = clip;
-        audioSource.volume = 0f;
-        audioSource.Play();
-
-        // fade in
-        fadeCoroutine = StartCoroutine(
-            FadeIn(targetVolume, fadeInDuration) // fade in 
-        );
-    }
-
-    // ----------
-    // Fade in
-    // ----------
-    private IEnumerator FadeIn(float target, float duration)
-    {
-        float startingVolume = audioSource.volume;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-
-            float t = elapsed / duration;
-
-            audioSource.volume = Mathf.Lerp(
-                startingVolume,
-                target,
-                t
-            );
-
-            yield return null;
-        }
-
-        audioSource.volume = target;
-
-        fadeCoroutine = null;
-    }
-
-    // ----------
-    // Fade out
-    // ----------
-    private void FadeOut()
-    {
-        if (audioSource == null || !audioSource.isPlaying)
-            return;
-
-        if (fadeCoroutine != null)
-            StopCoroutine(fadeCoroutine);
-
-        fadeCoroutine = StartCoroutine(
-            FadeOutCoroutine()
-        );
-    }
-    private IEnumerator FadeOutCoroutine()
-    {
-        float startingVolume = audioSource.volume;
-        float elapsed = 0f;
-
-        while (elapsed < fadeOutDuration)
-        {
-            elapsed += Time.deltaTime;
-
-            float t = elapsed / fadeOutDuration;
-
-            audioSource.volume = Mathf.Lerp(
-                startingVolume,
-                0f,
-                t
-            );
-
-            yield return null;
-        }
-
-        audioSource.volume = 0f; // set to 0 for fade in
-        audioSource.Stop();
-
-        fadeCoroutine = null;
-    }
-
-    
-
-    //public void StopKneadingSound()
-    //{
-    //    if (audioSource != null && audioSource.isPlaying)
-    //        audioSource.Stop();
-    //}
 }
