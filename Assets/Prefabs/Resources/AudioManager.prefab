@@ -310,7 +310,7 @@ MonoBehaviour:
   sfxSource: {fileID: 9164208783904090322}
   doughSource: {fileID: 3034392221687795893}
   <masterVolume>k__BackingField: 1
-  <musicVolume>k__BackingField: 0.2
+  <musicVolume>k__BackingField: 1
   <sfxVolume>k__BackingField: 1
   <doughVolume>k__BackingField: 1
   <masterMuted>k__BackingField: 0

@@ -39,6 +39,19 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip defaultMusic;
     [SerializeField] private string mainMenuScene = "MainMenu";
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void CreateInstance()
+    {
+        AudioManager prefab = Resources.Load<AudioManager>("AudioManager");
+
+        if (prefab == null)
+        {
+            Debug.LogError("AudioManager prefab not found in a Resources folder.");
+            return;
+        }
+
+        Instantiate(prefab);
+    }
 
     private void Awake()
     {
