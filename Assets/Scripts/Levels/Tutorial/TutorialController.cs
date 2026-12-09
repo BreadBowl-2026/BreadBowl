@@ -33,7 +33,7 @@ public class TutorialController : MonoBehaviour
         "Now that you've gotten a feel for kneading, I'll let you in on a little trick on telling how kneaded your dough is. Select \"BakerVision\" at the top left, and you'll see your dough turn beautiful colours. Underknead your dough, and it'll stay red and won't rise. Overknead your dough, and it'll turn purple and rise unpredictably.",
         "Find your own sweet spot! When you feel ready, hit Finish Kneading.",
         "Next, you can choose to shape your bread into a traditional ball shape, or go for the long and lean baguette!",
-        "Using our SuperOven9000, bake your bread and watch it rise! Take it out too early and you'll end up with a sticky flat loaf. Take it out too late, and you'll end up with a smooth crusty dusty loaf. Better keep an eye on it!",
+        "Using our SuperOven9000, bake your bread and watch it rise! Hold the left mouse button or space bar to turn up the heat, and let go to let it cool. Keep the fire level on the bread for 10 seconds. Too little heat and you'll end up with a sticky flat loaf. Too much, and you'll end up with a smooth crusty dusty loaf!",
         "Your bread turned out terribly! No one will want to eat this disgusting lump of gluten. Use WASD to inspect your sad loaf. The only thing it would be good for is throwing it out!",
         "Use the arrows on the left or A/D to move your bread ball left and right. Use the diagonal arrows or Q/E to change the launch angle. Use the arrows on the right or your arrow keys to rotate your bread ball. Press Launch or SPACE to send your bread flying!",
     };

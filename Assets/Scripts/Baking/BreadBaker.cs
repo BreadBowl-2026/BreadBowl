@@ -14,8 +14,13 @@ public class BreadBaker : MonoBehaviour
     [SerializeField] private float bakeTime = 8f;
     [SerializeField] private float perfectEndTime = 11f;
     [SerializeField] private float maxBakeTime = 15f;
+    [Tooltip("Below this bake time the state icon shows Raw.")]
+    [SerializeField] private float rawUntil = 4f;
 
-    [SerializeField] private float bakingSpeed = 1.5f;
+    [Header("Heat Minigame")]
+    [SerializeField] private OvenHeat oven;
+    [Tooltip("Share of the run that must be on target for a Perfect bake.")]
+    [SerializeField, Range(0f, 1f)] private float perfectOnTargetShare = 0.5f;
 
     [Header("Knead")]
     [SerializeField] private AnimationCurve riseByKnead = new AnimationCurve(
@@ -43,7 +48,7 @@ public class BreadBaker : MonoBehaviour
     [SerializeField] private float bakedAngularDamping = 0.05f;
 
     [Header("UI")]
-    [SerializeField] private Slider bakingProgress;
+    [SerializeField] private BakeStateIcon stateIcon;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private TMP_Text statusText;
 
@@ -106,7 +111,7 @@ public class BreadBaker : MonoBehaviour
         dough.localScale = rawSize;
         startPosition = dough.localPosition;
 
-        bakingProgress.value = 0f;
+        stateIcon.Show(BakeState.Raw);
 
         doughMaterial.color = new Color(0.93f, 0.85f, 0.65f);
 
@@ -190,13 +195,14 @@ public class BreadBaker : MonoBehaviour
 
         ChangeShape(0f);
 
-        bakingProgress.value = 0f;
+        stateIcon.Show(BakeState.Raw);
 
         isBaking = true;
 
         startButton.gameObject.SetActive(false);
-        takeOutButton.gameObject.SetActive(true);
+        takeOutButton.gameObject.SetActive(false);
 
+        oven.Begin();
         bakingCoroutine = StartCoroutine(Bake());
         Started?.Invoke();
     }
@@ -212,6 +218,7 @@ public class BreadBaker : MonoBehaviour
         bakingCoroutine = null;
         kneadResult = null;
         elapsedTime = 0f;
+        oven.ResetRun();
 
         dough.localScale = rawSize;
         doughMaterial.color = new Color(0.93f, 0.85f, 0.65f);
@@ -220,7 +227,7 @@ public class BreadBaker : MonoBehaviour
         doughMesh.RecalculateNormals();
         doughMesh.RecalculateBounds();
 
-        bakingProgress.value = 0f;
+        stateIcon.Show(BakeState.Raw);
         startButton.gameObject.SetActive(true);
         takeOutButton.gameObject.SetActive(false);
         UpdateTimer();
@@ -240,11 +247,14 @@ public class BreadBaker : MonoBehaviour
 
         ResetCrust();
 
-        while (elapsedTime < maxBakeTime)
-        {
-            elapsedTime += Time.deltaTime * bakingSpeed;
+        // Following the target heat exactly lands in the middle of the
+        // perfect window; more heat bakes further, less heat less.
+        float perfectTime = (bakeTime + perfectEndTime) / 2f;
 
-            elapsedTime = Mathf.Min(elapsedTime, maxBakeTime);
+        // Runs once more after the oven stops so the last heat counts.
+        while (true)
+        {
+            elapsedTime = Mathf.Min(oven.Doneness * perfectTime, maxBakeTime);
             UpdateTimer();
 
             float progress = Mathf.Clamp01(elapsedTime / bakeTime);
@@ -292,20 +302,24 @@ public class BreadBaker : MonoBehaviour
 
             ChangeShape(progress);
 
-            bakingProgress.value = Mathf.Clamp01(
-                elapsedTime / maxBakeTime
-            );
+            stateIcon.Show(CurrentState());
+
+            if (!oven.IsRunning)
+            {
+                break;
+            }
 
             yield return null;
         }
 
-        elapsedTime = maxBakeTime;
-        FinishBaking(true);
+        FinishBaking(elapsedTime >= maxBakeTime);
     }
 
     public void TakeOutBread()
     {
         if (!isBaking) return;
+
+        oven.Stop();
 
         if (bakingCoroutine != null)
         {
@@ -334,17 +348,41 @@ public class BreadBaker : MonoBehaviour
 
         if (statusText != null)
         {
-            if (burnt)
-                statusText.text = "Burnt!";
-            else if (elapsedTime < bakeTime)
-                statusText.text = "Underbaked!";
-            else if (elapsedTime <= perfectEndTime)
-                statusText.text = "Perfect Bake!";
-            else
-                statusText.text = "Overbaked!";
+            statusText.text = BakeVerdict(burnt) +
+                $" {oven.OnTargetShare:P0}";
         }
 
         Finished?.Invoke();
+    }
+
+    BakeState CurrentState()
+    {
+        if (elapsedTime >= maxBakeTime)
+            return BakeState.Burnt;
+        if (elapsedTime > perfectEndTime)
+            return BakeState.Overbaked;
+        if (elapsedTime >= bakeTime)
+            return BakeState.Perfect;
+        if (elapsedTime >= rawUntil)
+            return BakeState.Underbaked;
+
+        return BakeState.Raw;
+    }
+
+    // In the perfect window but mostly off target counts as a miss on
+    // whichever side the heat leaned.
+    string BakeVerdict(bool burnt)
+    {
+        if (burnt)
+            return "Burnt!";
+        if (elapsedTime < bakeTime)
+            return "Underbaked!";
+        if (elapsedTime > perfectEndTime)
+            return "Overbaked!";
+        if (oven.OnTargetShare >= perfectOnTargetShare)
+            return "Perfect Bake!";
+
+        return oven.Doneness < 1f ? "Underbaked!" : "Overbaked!";
     }
 
     void ChangeShape(float progress)
@@ -461,7 +499,8 @@ public class BreadBaker : MonoBehaviour
     {
         if (timerText == null) return;
 
-        int seconds = Mathf.FloorToInt(elapsedTime);
+        // Counts down the heat run.
+        int seconds = Mathf.CeilToInt(oven.TimeLeft);
 
         int minutes = seconds / 60;
         int remainingSeconds = seconds % 60;

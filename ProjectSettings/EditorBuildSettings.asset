@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Starchery.unity
     guid: 8296ed73cb3d48046922833734636642
   - enabled: 1
-    path: Assets/Scenes/KneadForSpeed/KneadForSpeed.unity
+    path: Assets/Scenes/KneadForSpeed.unity
     guid: cdaaf9c34648b744d944eca94957282a
   - enabled: 1
     path: Assets/Scenes/Starchery.unity
