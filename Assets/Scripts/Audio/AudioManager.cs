@@ -177,8 +177,8 @@ public class AudioManager : MonoBehaviour
     {
         if (source != null && !sfxSources.ContainsKey(source))
         {
-            source.volume = sfxMuted ? 0f : (sfxVolume * sourceVolume);
-            sfxSources.Add(source, source.volume);
+            sfxSources.Add(source, sourceVolume);
+            source.volume = sfxMuted ? 0f : sfxVolume * sourceVolume;
         }
     }
 
@@ -222,7 +222,7 @@ public class AudioManager : MonoBehaviour
         if (!sfxMuted)
         {
             source.pitch = pitch;
-            source.PlayOneShot(clip, source.volume * volumeMultiplier);
+            source.PlayOneShot(clip, volumeMultiplier);
         }
     }
 
@@ -241,7 +241,7 @@ public class AudioManager : MonoBehaviour
         if (!sfxMuted)
         {
             source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-            source.PlayOneShot(clip, source.volume * volumeMultiplier);
+            source.PlayOneShot(clip, volumeMultiplier);
         }
     }
 
