@@ -8,6 +8,10 @@ namespace BreadBowl.Levels
     {
         [SerializeField] private float boost = 50f;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource boostAudioSource;
+        [SerializeField] private AudioClip boostSound;
+
         private void OnTriggerEnter(Collider other)
         {
             Rigidbody body = other.attachedRigidbody;
@@ -22,6 +26,7 @@ namespace BreadBowl.Levels
                 : transform.forward;
 
             body.AddForce(direction * boost, ForceMode.VelocityChange);
+            AudioManager.Instance?.PlaySfx(boostSound, boostAudioSource);
         }
     }
 }

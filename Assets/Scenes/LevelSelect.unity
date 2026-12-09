@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4525258190256437685, guid: 332fab55134624b6495894ceaa04d40a, type: 3}
       propertyPath: levels.Array.size
-      value: 12
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 4525258190256437685, guid: 332fab55134624b6495894ceaa04d40a, type: 3}
       propertyPath: 'levels.Array.data[1]'
@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: 'levels.Array.data[11]'
       value: 
       objectReference: {fileID: 11400000, guid: 9ee2f940ce4fcb844aec6e0f21d28514, type: 2}
+    - target: {fileID: 4525258190256437685, guid: 332fab55134624b6495894ceaa04d40a, type: 3}
+      propertyPath: 'levels.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d17c7e0c81ac84a4d9c0e0a7795db9f0, type: 2}
     - target: {fileID: 5083776960586811216, guid: 332fab55134624b6495894ceaa04d40a, type: 3}
       propertyPath: m_Pivot.x
       value: 0

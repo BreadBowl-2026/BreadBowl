@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace BreadBowl.Bowling
 {
@@ -34,14 +33,15 @@ namespace BreadBowl.Bowling
         [Header("Launch")]
         [SerializeField] private float maxLaunchSpeed = 20f;
         [SerializeField] private bool alignLaunchToSlope = true;
+        [SerializeField] private ForceMode launchMode = ForceMode.VelocityChange;
+        [SerializeField] private ForceMode spinMode = ForceMode.VelocityChange;
+        [SerializeField] private float topSpin = 0f;
+        [SerializeField] private float sideSpin = 0f;
 
         [Header("Ground Check")]
         [SerializeField] private bool snapToGround = true;
         [SerializeField] private float snapLift = 1f;
         [SerializeField] private float snapMaxDistance = 10f;
-
-        [Header("Testing")]
-        [SerializeField] private Key resetKey = Key.R;
 
         private Transform ballTransform;
         private Vector3 startPosition;
@@ -95,11 +95,6 @@ namespace BreadBowl.Bowling
 
         private void Update()
         {
-            if (resetKey != Key.None && Keyboard.current != null && Keyboard.current[resetKey].wasPressedThisFrame)
-            {
-                ResetLaunch();
-            }
-
             if (HasLaunched)
             {
                 return;
@@ -168,10 +163,18 @@ namespace BreadBowl.Bowling
             Physics.SyncTransforms();
             ball.interpolation = RigidbodyInterpolation.Interpolate;
             ball.isKinematic = false;
-            ball.linearVelocity = LaunchDirection * (maxLaunchSpeed * Power);
+            ball.linearVelocity = Vector3.zero;
             ball.angularVelocity = Vector3.zero;
 
+            Vector3 direction = LaunchDirection;
+            Vector3 rollAxis = Vector3.Cross(groundNormal, direction).normalized;
+
+            ball.AddForce(direction * (maxLaunchSpeed * Power), launchMode);
+            ball.AddTorque(rollAxis * (topSpin * Power), spinMode);
+            ball.AddTorque(direction * (sideSpin * Power), spinMode);
+
             Launched?.Invoke();
+            AudioManager.Instance?.StopContinuousSfx(); // stop orientating sound if held
         }
 
         public void ResetLaunch()

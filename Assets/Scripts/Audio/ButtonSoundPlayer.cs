@@ -18,6 +18,6 @@ public class ButtonSoundPlayer : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance.PlaySFX(buttonSound);
+        AudioManager.Instance.PlaySfx(buttonSound);
     }
 }

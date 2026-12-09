@@ -8,11 +8,59 @@ namespace BreadBowl.Levels
     {
         [SerializeField] private float MaxScore = 100f;
         [SerializeField] private Transform targetCenter;
-        [SerializeField][Min(0.01f)] private float targetRadius = 1f;
+        [SerializeField][Min(0.01f), Tooltip("Outer scoring radius in world units.")]
+        private float targetRadius = 3f;
 
         private Loaf hitLoaf;
 
         public float Score { get; private set; }
+
+        [SerializeField] private ScoreSound[] scoreSounds;
+
+        [System.Serializable]
+        public struct ScoreSound
+        {
+            public float minScore;
+            public AudioClip clip;
+        }
+
+        private void PlayScoreSound()
+        {
+            if (AudioManager.Instance == null || scoreSounds == null)
+            {
+                return;
+            }
+
+            foreach (ScoreSound tier in scoreSounds)
+            {
+                if (Score >= tier.minScore)
+                {
+                    AudioManager.Instance.PlaySfx(tier.clip);
+                    return;
+                }
+            }
+        }
+
+        private void PlayMinimumScoreSound()
+        {
+            if (AudioManager.Instance == null
+                || scoreSounds == null
+                || scoreSounds.Length == 0)
+            {
+                return;
+            }
+
+            ScoreSound lowestTier = scoreSounds[0];
+            foreach (ScoreSound tier in scoreSounds)
+            {
+                if (tier.minScore < lowestTier.minScore)
+                {
+                    lowestTier = tier;
+                }
+            }
+
+            AudioManager.Instance.PlaySfx(lowestTier.clip);
+        }
 
         private void OnCollisionEnter(Collision collision)
         {
@@ -32,14 +80,22 @@ namespace BreadBowl.Levels
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true;
 
-            Vector3 hitPoint = collision.GetContact(0).point;
             Transform scoringTransform = targetCenter != null ? targetCenter : transform;
-            Vector3 localHitPoint = scoringTransform.InverseTransformPoint(hitPoint);
-            float distance = new Vector2(localHitPoint.x, localHitPoint.y).magnitude;
-            Score = Mathf.Clamp01(1f - distance / targetRadius) * MaxScore;
+            Vector3 localLoafCenter = scoringTransform.InverseTransformPoint(
+                body.worldCenterOfMass);
+            Vector3 worldPlanarOffset = scoringTransform.TransformVector(
+                new Vector3(localLoafCenter.x, localLoafCenter.y, 0f));
+            float distance = worldPlanarOffset.magnitude;
+            int maxScore = Mathf.RoundToInt(MaxScore);
+            float bandPosition = Mathf.Clamp01(1f - distance / targetRadius)
+                * (maxScore + 1f);
+            Score = Mathf.Clamp(Mathf.FloorToInt(bandPosition), 0, maxScore);
             hitLoaf = loaf;
+            PlayScoreSound();
 
-            Debug.Log($"Darts score: {Score:0}", this);
+            Debug.Log(
+                $"Darts score: {Score:0} (band position: {bandPosition:0.00})",
+                this);
         }
 
         public override bool IsComplete(Loaf loaf)
@@ -55,6 +111,11 @@ namespace BreadBowl.Levels
 
         public override void ResetForNextRoll()
         {
+            if (hitLoaf == null)
+            {
+                PlayMinimumScoreSound();
+            }
+
             hitLoaf = null;
             Score = 0f;
         }

@@ -39,6 +39,10 @@ namespace BreadBowl
         [SerializeField] private GameObject shapeCanvas;
         [SerializeField] private Transform shapeView;
 
+        [Header("Back")]
+        [SerializeField] private ConfirmPrompt confirmPrompt;
+        [SerializeField] private GameObject bakeBackButtons;
+
 
         private struct Placement
         {
@@ -65,6 +69,7 @@ namespace BreadBowl
         private Placement showcaseHome;
         private Placement steamHome;
         private KneadResult kneadResult;
+        private BreadShape chosenShape;
         private GameObject tinModel;
 
         public event System.Action<Loaf> LoafReady;
@@ -74,6 +79,7 @@ namespace BreadBowl
             kneadStage.Finished += HandleKneadFinished;
             shapeStage.Finished += HandleShapeFinished;
             breadBaker.Finished += HandleBakerFinished;
+            breadBaker.Started += HandleBakerStarted;
         }
 
         private void OnDisable()
@@ -81,6 +87,7 @@ namespace BreadBowl
             kneadStage.Finished -= HandleKneadFinished;
             shapeStage.Finished -= HandleShapeFinished;
             breadBaker.Finished -= HandleBakerFinished;
+            breadBaker.Started -= HandleBakerStarted;
         }
 
         // needs to be awake so this is guaranteed to be ready when a levelcontroller
@@ -116,6 +123,20 @@ namespace BreadBowl
             kneadStage.Restart();
             kneadCanvas.SetActive(true);
             MoveCamera(kneadView);
+        }
+
+        public void BackToShape()
+        {
+            StopAllCoroutines();
+            ResetStation();
+            ShowShapeStage();
+        }
+
+        private void ShowShapeStage()
+        {
+            shapeStage.gameObject.SetActive(true);
+            shapeCanvas.SetActive(true);
+            MoveCamera(shapeView);
         }
 
         private void ResetStation()
@@ -157,8 +178,8 @@ namespace BreadBowl
                 new Material(breadBaker.BakedMaterial),
                 breadBaker.transform.lossyScale, 
                 kneadResult,
-                breadBaker.BakedDynamicFriction,
-                breadBaker.BakedStaticFriction);
+                breadBaker.CreateStats(),
+                chosenShape);
             breadBaker.gameObject.SetActive(false);
             loafTable.Place(loaf);
 
@@ -180,14 +201,13 @@ namespace BreadBowl
             kneadResult = result;
             kneadStage.gameObject.SetActive(false);
             kneadCanvas.SetActive(false);
-            shapeStage.gameObject.SetActive(true);
+            ShowShapeStage();
             shapeStage.Restart();
-            shapeCanvas.SetActive(true);
-            MoveCamera(shapeView);
         }
 
         private void HandleShapeFinished(BreadShape shape)
         {
+            chosenShape = shape;
             shapeStage.gameObject.SetActive(false);
             shapeCanvas.SetActive(false);
             breadBaker.SetShape(shape);
@@ -195,6 +215,7 @@ namespace BreadBowl
             UseTin(shape);
             breadBaker.gameObject.SetActive(true);
             bakeCanvas.SetActive(true);
+            bakeBackButtons.SetActive(true);
             MoveCamera(bakeView);
         }
 
@@ -249,6 +270,16 @@ namespace BreadBowl
         private void MoveCamera(Transform view)
         {
             cameraRig.SetPositionAndRotation(view.position, view.rotation);
+        }
+
+        public void AskRestartKnead()
+        {
+            confirmPrompt.Ask("Throw out this dough and knead a new one?", Begin);
+        }
+
+        private void HandleBakerStarted()
+        {
+            bakeBackButtons.SetActive(false);
         }
     }
 }

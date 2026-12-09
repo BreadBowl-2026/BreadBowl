@@ -16,16 +16,16 @@ namespace BreadBowl.Bowling
 
         [SerializeField] private float maxDepenetrationVelocity = 2f;
         [SerializeField] private float maxAngularVelocity = 200f;
+        [SerializeField][Min(1)] private int maxRolls = 3;
+        [SerializeField] private LoafStats stats;
+        [SerializeField] private BreadShape shape;
 
         public Rigidbody Body { get; private set; }
         public KneadResult Knead { get; private set; }
-
-        [Header("Collision Audio")]
-        [SerializeField] private AudioClip collisionSound;
-        [SerializeField] private float minImpactVelocity = 1f;
-        [SerializeField] private float minSoundInterval = 0.2f;
-
-        private float lastSoundTime;
+        public LoafStats Stats => stats;
+        public int MaxRolls => maxRolls;
+        public int RollsLeft { get; private set; }
+        public BreadShape Shape => shape;
 
         public float RestHeight => -GetComponent<MeshFilter>().sharedMesh.bounds.min.y * transform.localScale.y;
 
@@ -36,6 +36,7 @@ namespace BreadBowl.Bowling
             Body = GetComponent<Rigidbody>();
             Body.maxDepenetrationVelocity = maxDepenetrationVelocity;
             Body.maxAngularVelocity = maxAngularVelocity;
+            RollsLeft = maxRolls;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -48,42 +49,26 @@ namespace BreadBowl.Bowling
             Material bakedMaterial, 
             Vector3 scale, 
             KneadResult knead, 
-            float dynamicFriction, 
-            float staticFriction
+            LoafStats bakedStats,
+            BreadShape bakedShape
         ){
             mesh = bakedMesh;
             material = bakedMaterial;
             Knead = knead;
+            shape = bakedShape;
 
             GetComponent<MeshFilter>().sharedMesh = mesh;
             GetComponent<MeshCollider>().sharedMesh = mesh;
             
             GetComponent<MeshRenderer>().sharedMaterial = material;
             transform.localScale = scale;
+            stats = bakedStats;
 
             physicsMaterial = GetComponent<MeshCollider>().material;
-            physicsMaterial.dynamicFriction = dynamicFriction;
-            physicsMaterial.staticFriction = staticFriction;
-        }
+            physicsMaterial.dynamicFriction = stats.DynamicFriction;
+            physicsMaterial.staticFriction = stats.StaticFriction;
 
-        private void OnCollisionEnter(Collision collision)
-        {
-            float impactVelocity = collision.relativeVelocity.magnitude;
-
-            // not fast enough to make a sound
-            if (impactVelocity < minImpactVelocity)
-                return;
-
-            // not enough time has passed since the last sound
-            if (Time.time < lastSoundTime + minSoundInterval)
-                return;
-
-            if (collisionSound == null)
-                return;
-
-            AudioManager.Instance?.PlaySFX(collisionSound);
-
-            lastSoundTime = Time.time;
+            Body.angularDamping = stats.AngularDamping;
         }
 
         private void OnDestroy()
@@ -102,6 +87,11 @@ namespace BreadBowl.Bowling
             {
                 Destroy(physicsMaterial);
             }
+        }
+
+        public void UseRoll()
+        {
+            RollsLeft = Mathf.Max(0, RollsLeft - 1);
         }
 
     #if UNITY_EDITOR

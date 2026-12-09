@@ -1,52 +1,52 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class KeyboardKey : MonoBehaviour
 {
     [SerializeField] private string legend = "";
-    [SerializeField] private bool usable = false;
     [SerializeField] private TMP_Text text;
     [SerializeField] private SpriteRenderer border;
-    [SerializeField] private Color lightUpColour = Color.yellow;
-    private bool isFlashing = true;
-    [SerializeField] private float speed = 1f;
-    [SerializeField] private float duration = 1f;
+    [SerializeField] private Color lightUpColour = Color.blue;
+    [SerializeField] private Color defaultColour = Color.black;
+    KeyControl keyControl;
     private List<string> kneadingKeys = new List<string>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        legend = text.text;
+        legend = text.text.ToLower();
         PopulateKeyboardKeysList();
-        if (kneadingKeys.Contains(legend))
+
+        string keyString = text.text.Trim().ToLower();
+        if (keyString.Contains("lshift"))
         {
-            usable = true;
+            keyControl = Keyboard.current.leftShiftKey;
+        } else if (keyString.Contains("rshift"))
+        {
+            keyControl = Keyboard.current.rightShiftKey;
+        } else
+        {
+            keyControl = Keyboard.current?[keyString] as KeyControl;
         }
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (usable && isFlashing)
+        if (keyControl != null && keyControl.isPressed)
         {
-            float time = Time.time;
-
-            float linear = Mathf.PingPong(time / duration, 1f);
-
-            float t = Mathf.SmoothStep(0f, 1f, linear);
-
-            Color c = Color.Lerp(Color.white, lightUpColour, t);
-            c.a = 1;
-            text.color = c;
-            border.color = c;
+            text.color = lightUpColour;
+            border.color = lightUpColour;
         }
-
-        //if (usable)
-        //{
-        //    text.color = lightUpColour;
-        //    border.color = lightUpColour;
-        //}
-
+        else
+        {
+            text.color = defaultColour;
+            border.color = defaultColour;
+        }
     }
 
     private void PopulateKeyboardKeysList()
