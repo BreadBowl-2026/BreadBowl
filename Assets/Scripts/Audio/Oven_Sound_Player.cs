@@ -5,7 +5,8 @@ public class Oven_Sound_Player : MonoBehaviour
     [SerializeField] BreadBaker breadBaker;
 
     [Header("Audio Source")]
-    [SerializeField] private AudioSource ovenAudioSource;
+    [SerializeField] private AudioSource ovenTickingAudioSource;
+    [SerializeField] private AudioSource ovenDingAudioSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip ovenTickingSound;
@@ -27,7 +28,8 @@ public class Oven_Sound_Player : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance.RegisterSfxSource(ovenAudioSource);
+        AudioManager.Instance.RegisterSfxSource(ovenTickingAudioSource);
+        AudioManager.Instance.RegisterSfxSource(ovenDingAudioSource);
         breadBaker.Started += PlayOvenTickingSound;
         breadBaker.Finished += PlayOvenDingSound;
     }
@@ -36,7 +38,8 @@ public class Oven_Sound_Player : MonoBehaviour
     {
         if (AudioManager.Instance != null)
         {
-            AudioManager.Instance.UnregisterSfxSource(ovenAudioSource);
+            AudioManager.Instance.UnregisterSfxSource(ovenTickingAudioSource);
+            AudioManager.Instance.UnregisterSfxSource(ovenDingAudioSource);
         }
         if (breadBaker != null)
         {
@@ -50,17 +53,17 @@ public class Oven_Sound_Player : MonoBehaviour
     {
         AudioManager.Instance?.PlayContinuousSfx(
             ovenTickingSound, 
-            ovenAudioSource,
+            ovenTickingAudioSource,
             ovenTickingVolume);
     }
 
     void PlayOvenDingSound()
     {
-        AudioManager.Instance?.StopContinuousSfx(ovenAudioSource);
+        AudioManager.Instance?.StopContinuousSfx(ovenTickingAudioSource);
 
         AudioManager.Instance?.PlaySfx(
             ovenDingSound, 
-            ovenAudioSource,
+            ovenDingAudioSource,
             ovenDingVolume);
     }
 }
