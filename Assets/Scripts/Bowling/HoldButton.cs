@@ -22,8 +22,7 @@ namespace BreadBowl.Bowling
 
         private void OnDisable()
         {
-            AudioManager.Instance?.StopContinuousSfx();
-            IsHeld = false;
+            Release();
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -45,12 +44,21 @@ namespace BreadBowl.Bowling
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            AudioManager.Instance?.StopContinuousSfx();
-            IsHeld = false;
+            Release();
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            Release();
+        }
+
+        private void Release()
+        {
+            if (!IsHeld)
+            {
+                return;
+            }
+
             AudioManager.Instance?.StopContinuousSfx();
             IsHeld = false;
         }
