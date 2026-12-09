@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace BreadBowl.Levels
 {
@@ -33,6 +34,9 @@ namespace BreadBowl.Levels
         [Tooltip("Space, Enter or a left click skips the rest of the intro.")]
         [SerializeField] private bool allowSkip = true;
         [SerializeField] private GameObject skipHint;
+
+        private static readonly List<RaycastResult> uiHits =
+            new List<RaycastResult>();
 
         private IntroShot[] shots;
         private Coroutine routine;
@@ -177,7 +181,7 @@ namespace BreadBowl.Levels
             Mouse mouse = Mouse.current;
 
             return mouse != null && mouse.leftButton.wasPressedThisFrame &&
-                !IsPointerOverUI();
+                !IsPointerOverUI(mouse.position.ReadValue());
         }
 
         private static bool SkipHeld()
@@ -193,11 +197,35 @@ namespace BreadBowl.Levels
             return keyHeld || clickHeld;
         }
 
-        // Clicking the pause button must not also skip the intro.
-        private static bool IsPointerOverUI()
+        // Clicking the pause button must not also skip the intro. Only
+        // canvas hits count: the main camera also has a PhysicsRaycaster
+        // (for clicking loaves), so IsPointerOverGameObject would be true
+        // over any wall or floor and a click would never skip.
+        private static bool IsPointerOverUI(Vector2 position)
         {
-            return EventSystem.current != null &&
-                EventSystem.current.IsPointerOverGameObject();
+            EventSystem events = EventSystem.current;
+
+            if (events == null)
+            {
+                return false;
+            }
+
+            PointerEventData pointer = new PointerEventData(events)
+            {
+                position = position
+            };
+            uiHits.Clear();
+            events.RaycastAll(pointer, uiHits);
+
+            foreach (RaycastResult hit in uiHits)
+            {
+                if (hit.module is GraphicRaycaster)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
