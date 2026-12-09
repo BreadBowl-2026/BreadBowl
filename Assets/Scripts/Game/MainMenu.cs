@@ -16,7 +16,7 @@ namespace BreadBowl
         private void Awake()
         {
             settingsButton.onClick.AddListener(OpenSettings);
-            quitButton.onClick.AddListener(QuitGame);
+            quitButton.onClick.AddListener(() => GameController.Instance.QuitGame());
         }
 
         private void Start()
@@ -34,15 +34,6 @@ namespace BreadBowl
         {
             soundMenu.CloseMenu();
             settingsPanel.SetActive(false);
-        }
-
-        public void QuitGame()
-        {
-        #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-        #else
-            Application.Quit();
-        #endif
         }
     }
 }
