@@ -33,11 +33,13 @@ public class Dup_Gate_Sound_Player : MonoBehaviour
         if (AudioManager.Instance == null)
             return;
 
-        Debug.Log("Playing dup gate sound");
-        AudioManager.Instance?.PlaySfxRandomPitch(
-            collisionSound,
-            gateAudioSource,
-            collisionVolumeMultiplier);
+        if (other.CompareTag("BowlingBall"))
+        {
+            AudioManager.Instance?.PlaySfxRandomPitch(
+                collisionSound,
+                gateAudioSource,
+                collisionVolumeMultiplier);
+        }
     }
 }
 

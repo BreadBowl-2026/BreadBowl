@@ -12,6 +12,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource doughSource;
 
     private Dictionary<AudioSource, float> sfxSources = new();
+    private HashSet<AudioSource> continuousSfxSources = new();
 
     [Header("Volume")]
     [field: SerializeField, Range(0f, 1f)] 
@@ -292,6 +293,7 @@ public class AudioManager : MonoBehaviour
         source.pitch = pitch;
         source.loop = true;
         source.Play();        
+        continuousSfxSources.Add(source);
     }
 
     public void StopContinuousSfx()
@@ -315,6 +317,7 @@ public class AudioManager : MonoBehaviour
         source.Stop();
         source.clip = null;        
         source.loop = false;
+        continuousSfxSources.Remove(source);
     }
 
 
@@ -351,4 +354,41 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+
+    // --------------------------------------------------------------------------------
+    // Pause / Resume
+    // --------------------------------------------------------------------------------
+    public void Pause()
+    {
+        PauseContinuousSfxSources();
+        SetMusicMuted(false);
+    }
+
+    private void PauseContinuousSfxSources()
+    {
+        foreach (AudioSource source in continuousSfxSources)
+        {
+            if (source != null && source.isPlaying)
+            {
+                source.Pause();
+            }
+        }
+    }
+
+    public void Resume()
+    {
+        ResumeContinuousSfxSources();
+        SetMusicMuted(true);
+    }
+
+    public void ResumeContinuousSfxSources()
+    {
+        foreach (AudioSource source in continuousSfxSources)
+        {
+            if (source != null && !source.isPlaying)
+            {
+                source.UnPause();
+            }
+        }
+    }
 }

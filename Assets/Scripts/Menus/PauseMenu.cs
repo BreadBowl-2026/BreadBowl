@@ -79,6 +79,7 @@ namespace BreadBowl
             isPaused = true;
             pausePanel.SetActive(true);
             Time.timeScale = 0f;
+            AudioManager.Instance?.Pause();
         }
 
         public void Resume()
@@ -89,6 +90,7 @@ namespace BreadBowl
             isPaused = false;
             pausePanel.SetActive(false);
             Time.timeScale = 1f;
+            AudioManager.Instance?.Resume();
         }
 
         public void OpenSound()
