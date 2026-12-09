@@ -46,14 +46,14 @@ public class RollingCredits : MonoBehaviour
     }
 
 
-    public void PrepareCredits()
-    {
-        // Set credit contents below the viewport.
-        creditsContent.anchoredPosition = new Vector2(
-            creditsContent.anchoredPosition.x,
-            -viewPort.rect.height
-        );
-    }
+    //public void PrepareCredits()
+    //{
+    //    // Set credit contents below the viewport.
+    //    creditsContent.anchoredPosition = new Vector2(
+    //        creditsContent.anchoredPosition.x,
+    //        -viewPort.rect.height
+    //    );
+    //}
     
     public void StartCredits()
     {

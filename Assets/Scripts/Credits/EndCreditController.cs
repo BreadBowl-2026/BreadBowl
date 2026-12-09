@@ -24,10 +24,10 @@ public class EndCreditController : MonoBehaviour
 
     private IEnumerator EndingRoutine()
     {
-        // Stage 1: Prepare credits and wait for Canvas.
-        rollingCredits.PrepareCredits();
+        //// Stage 1: Prepare credits and wait for Canvas.
+        //rollingCredits.PrepareCredits();
         
-        yield return null;
+        //yield return null;
 
         // Stage 2: Play all 13 level images.
         if (AudioManager.Instance != null)
