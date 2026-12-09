@@ -117,7 +117,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98a07d09c474e483385673a6e0bc3f39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreadBowl.BreadBowlPauseMenu
-  mainMenuSceneName: MainMenu
   confirmationPanel: {fileID: 3185036571711875382}
   confirmationHeading: {fileID: 6704393333651556104}
   confirmationMessage: {fileID: 3964458394601687347}
@@ -1185,6 +1184,10 @@ PrefabInstance:
       propertyPath: m_text
       value: II  PAUSE
       objectReference: {fileID: 0}
+    - target: {fileID: 3142421470677136237, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
+      propertyPath: buttonSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 724131bc8a7f34041bb9f1701f0cb58d, type: 3}
     - target: {fileID: 3274471713429887593, guid: 2b7706df1fbd94c0c92a09be24263b98, type: 3}
       propertyPath: m_Pivot.x
       value: 1

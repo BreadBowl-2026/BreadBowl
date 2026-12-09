@@ -63,6 +63,10 @@ namespace BreadBowl.Levels
         public event System.Action<Loaf> RollStarted;
         public event System.Action<Loaf> RollEnded;
 
+        // For sfx
+        public event System.Action OnStageCompleted;
+        public event System.Action OnLevelCompleted;
+
         private void Awake()
         {
             station = GetComponentInChildren<KneadBakeStation>(true);
@@ -394,6 +398,7 @@ namespace BreadBowl.Levels
             result = BuildResult(LevelOutcome.Completed);
             LevelProgress.RecordCompletion(SceneManager.GetActiveScene().name, totalRolls, shape);
             resultUI.Show(completeMessage, result);
+            OnLevelCompleted.Invoke(); // for sfx
         }
 
         private void EnterStage(int index)
@@ -414,6 +419,7 @@ namespace BreadBowl.Levels
             }
 
             string message = $"{stages[stageIndex].DisplayName} cleared!";
+            OnStageCompleted.Invoke(); // for sfx
             EnterStage(stageIndex + 1);
             StartAttempt();
             GoToTable(message);
