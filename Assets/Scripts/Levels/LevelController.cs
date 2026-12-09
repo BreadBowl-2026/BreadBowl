@@ -427,12 +427,6 @@ namespace BreadBowl.Levels
 
         private void HandleContinue()
         {
-            if (Finished == null)
-            {
-                Debug.Log("Level finished, but no GameController listening.", this);
-                return;
-            }
-
             Finished.Invoke(result);
         }
 
