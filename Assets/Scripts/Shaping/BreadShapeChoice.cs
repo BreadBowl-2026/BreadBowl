@@ -16,6 +16,7 @@ namespace BreadBowl
         [SerializeField] private float liftHeight = 0.1f;
         [SerializeField] private Color selectedColor = Color.white;
         [SerializeField] private Color unselectedColor = Color.gray;
+        [SerializeField] private AudioSource choiceAudioSource;
         [SerializeField] private AudioClip selectedSound;
 
         private Vector3 restPosition;
@@ -27,7 +28,13 @@ namespace BreadBowl
 
         private void Awake()
         {
-            restPosition = tin.transform.localPosition;
+            restPosition = tin.transform.localPosition;   
+            
+            choiceAudioSource = GetComponent<AudioSource>();
+            if (choiceAudioSource == null)
+            {
+                Debug.LogError("No AudioSource found on BreadShapeChoice.");
+            }
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -40,7 +47,7 @@ namespace BreadBowl
             // Play sound
             if (selected)
             {
-                AudioManager.Instance?.PlaySFX(selectedSound);
+                AudioManager.Instance?.PlaySfxRandomPitch(selectedSound, choiceAudioSource);
             }
 
             // Lift tin

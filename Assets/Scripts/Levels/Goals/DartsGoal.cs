@@ -35,7 +35,7 @@ namespace BreadBowl.Levels
             {
                 if (Score >= tier.minScore)
                 {
-                    AudioManager.Instance.PlaySFX(tier.clip);
+                    AudioManager.Instance.PlaySfx(tier.clip);
                     return;
                 }
             }
@@ -59,7 +59,7 @@ namespace BreadBowl.Levels
                 }
             }
 
-            AudioManager.Instance.PlaySFX(lowestTier.clip);
+            AudioManager.Instance.PlaySfx(lowestTier.clip);
         }
 
         private void OnCollisionEnter(Collision collision)

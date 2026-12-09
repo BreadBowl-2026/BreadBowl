@@ -22,7 +22,7 @@ namespace BreadBowl.Bowling
 
         private void OnDisable()
         {
-            IsHeld = false;
+            Release();
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -37,20 +37,29 @@ namespace BreadBowl.Bowling
                 return;
             }
 
-            AudioManager.Instance?.PlayContinuousSound(pressedSound);
+            AudioManager.Instance?.PlayContinuousSfx(pressedSound);
             IsHeld = true;
             Pressed?.Invoke();
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            AudioManager.Instance?.StopContinuousSound();
-            IsHeld = false;
+            Release();
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            AudioManager.Instance?.StopContinuousSound();
+            Release();
+        }
+
+        private void Release()
+        {
+            if (!IsHeld)
+            {
+                return;
+            }
+
+            AudioManager.Instance?.StopContinuousSfx();
             IsHeld = false;
         }
     }
