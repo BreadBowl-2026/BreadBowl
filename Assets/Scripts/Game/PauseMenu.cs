@@ -1,15 +1,12 @@
 
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
 namespace BreadBowl
 {
     public class BreadBowlPauseMenu : MonoBehaviour
     {
-        [SerializeField] private string mainMenuSceneName = "MainMenu";
-
         [Header("Shared confirmation dialog")]
         [SerializeField] private GameObject confirmationPanel;
         [SerializeField] private TMPro.TMP_Text confirmationHeading;
@@ -105,18 +102,13 @@ namespace BreadBowl
         public void MainMenu()
         {
             Resume();
-            SceneManager.LoadScene(mainMenuSceneName);
+            GameController.Instance.LoadMainMenu();
         }
 
         public void Quit()
         {
             Resume();
-
-            #if UNITY_EDITOR
-                        UnityEditor.EditorApplication.isPlaying = false;
-            #else
-                        Application.Quit();
-            #endif
+            GameController.Instance.QuitGame();
         }
 
         private void ShowConfirmation(bool mainMenu)
