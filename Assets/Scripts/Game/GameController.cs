@@ -6,9 +6,15 @@ namespace BreadBowl
 {
     public class GameController : MonoBehaviour
     {
-        [SerializeField] private string mainMenuScene = "MainMenu";
+        private const string MainMenuScene = "MainMenu";
 
         public static GameController Instance { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void CreateInstance()
+        {
+            new GameObject(nameof(GameController)).AddComponent<GameController>();
+        }
 
         private void Awake()
         {
@@ -47,7 +53,16 @@ namespace BreadBowl
 
         public void LoadMainMenu()
         {
-            SceneManager.LoadScene(mainMenuScene);
+            SceneManager.LoadScene(MainMenuScene);
+        }
+
+        public void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -67,5 +82,3 @@ namespace BreadBowl
         }
     }
 }
-
-
