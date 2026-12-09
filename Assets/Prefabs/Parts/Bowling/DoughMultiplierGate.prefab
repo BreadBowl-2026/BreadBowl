@@ -122,6 +122,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoughMultiplierGate
   bonusLoafCount: 5
   canCloneClones: 1
+  solidPosts: 0
+  postWidth: 0.12
   spawnAhead: 0.65
   sideSpacing: 0.36
   outwardSpeed: 0.3
