@@ -41,5 +41,25 @@ namespace BreadBowl.Levels
         {
             return ClearedWithKey + sceneName + "." + shape.name;
         }
+
+        public static void SetCompleted(string sceneName, bool completed)
+        {
+            string key = FewestAttemptsKey + sceneName;
+
+            if (completed)
+            {
+               
+                if (!PlayerPrefs.HasKey(key))
+                {
+                    PlayerPrefs.SetInt(key, 1);
+                }
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey(key);
+            }
+
+            PlayerPrefs.Save();
+        }
     }
 }
