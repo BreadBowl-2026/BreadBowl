@@ -32,11 +32,15 @@ public class EndCreditController : MonoBehaviour
         // Stage 2: Play all 13 level images.
         if (AudioManager.Instance != null)
         {
+            Debug.Log("Music starts: " + Time.time);
             AudioManager.Instance.PlayMusic(creditSong, songVolume);
         }
+
+        Debug.Log("Starting montage: " + Time.time);
         yield return StartCoroutine(levelsMontage.PlayMontage());
 
         // Stage 3: Start rolling credits.
-        rollingCredits.StartCredits();
+        Debug.Log("Starting credits: " + Time.time);
+        rollingCredits.StartCredits();   
     }
 }

@@ -17,6 +17,8 @@ public class LevelsMontage : MonoBehaviour
 
     public IEnumerator PlayMontage()
     {
+        Debug.Log("Start montage fr: " + Time.time);
+
         montagePanel.SetActive(true);
 
         for (int i = 0; i < levelImages.Length; i++)

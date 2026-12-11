@@ -4,14 +4,14 @@ using System.Collections;
 using TMPro;
 
 public class RollingCredits : MonoBehaviour
-{
-    [Header("Scrolling")]
-    [SerializeField] private RectTransform creditsContent;
+{    
     [SerializeField] private RectTransform viewPort;
-    [SerializeField] private float scrollSpeed = 200f;
 
-    float contentHeight;
-    float contentBottom;
+    [Header("Credit content")]
+    [SerializeField] private RectTransform creditsContent;
+    [SerializeField] private float scrollSpeed = 200f;
+    [SerializeField] private float contentHeight = 1600f;
+    private float contentBottom;
     private bool isRolling = false;
 
 
@@ -22,8 +22,6 @@ public class RollingCredits : MonoBehaviour
             Debug.LogWarning("creditsContent not assigned.");
             return;
         }
-        contentHeight = creditsContent.rect.height;
-        Debug.Log("CreditsContent's height: " + contentHeight);
     }
 
 
@@ -31,16 +29,13 @@ public class RollingCredits : MonoBehaviour
     {
         if (!isRolling) return;
 
-        Debug.Log(creditsContent.anchoredPosition);
-
         creditsContent.anchoredPosition +=
             Vector2.up * scrollSpeed * Time.deltaTime;
 
         contentBottom = creditsContent.anchoredPosition.y - contentHeight;
 
-        if (contentBottom >= viewPort.rect.height)
+        if (contentBottom >= 0)
         {
-            Debug.Log($"{contentBottom} >= {viewPort.rect.height}");
             isRolling = false;
         }
     }
