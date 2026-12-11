@@ -148,6 +148,7 @@ public class AudioManager : MonoBehaviour
             return; // Already playing the requested music, don't restart it
 
         musicSource.clip = next;
+        musicSource.volume = volume;
         musicSource.Play();
     }
 
