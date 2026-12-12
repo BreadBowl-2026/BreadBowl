@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Starchery.unity
     guid: 8296ed73cb3d48046922833734636642
   - enabled: 1
-    path: Assets/Scenes/KneadForSpeed/KneadForSpeed.unity
+    path: Assets/Scenes/KneadForSpeed.unity
     guid: cdaaf9c34648b744d944eca94957282a
   - enabled: 1
     path: Assets/Scenes/Starchery.unity
@@ -56,6 +56,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Curling.unity
     guid: 38907786192af3443a9e1004cd722ef5
+  - enabled: 1
+    path: Assets/Scenes/End_Credits.unity
+    guid: 3976589aaeeea254ea852e14d3496393
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

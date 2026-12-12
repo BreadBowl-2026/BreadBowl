@@ -47,10 +47,7 @@ public class TutorialController : MonoBehaviour
         ["Bowling"] = new List<int> { 9 },
     };
 
-    private Coroutine flightRoutine;
-
-    private Transform cameraMain;
-    
+    private bool isKeyboardOverlayVisible = true;    
     private void Awake()
     {
         bowlButton.onClick.AddListener(() => HandleBowling());
@@ -78,7 +75,6 @@ public class TutorialController : MonoBehaviour
     void Start()
     {
         dialogueTextBox.text = dialogue[currentStageInd];
-        cameraMain = Camera.main.transform;
     }
 
     // Update is called once per frame
@@ -149,5 +145,11 @@ public class TutorialController : MonoBehaviour
             currentStageInd = 0;
         }
         ChangeDialogueBox();
+    }
+
+    public void KeyboardOverlayVisibilityToggle()
+    {
+        isKeyboardOverlayVisible = !isKeyboardOverlayVisible;
+        keyboardLetters.gameObject.SetActive(isKeyboardOverlayVisible);
     }
 }

@@ -949,9 +949,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hello Chef! I am your Head Chef. Today is your first day at Upper Crust
-    Academy! We have very high standards here, and we want to start you rolling down
-    the right path. Today's lesson starts with some simple breadmaking. In front
+  m_text: Hello Chef! I am your Head Chef Breadley. Today is your first day at Upper
+    Crust Academy! We have very high standards here, and we want to start you rolling
+    down the right path. Today's lesson starts with some simple breadmaking. In front
     of you lies your dough. Bask in its beauty.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1092,6 +1092,29 @@ Transform:
   - {fileID: 1764607502}
   m_Father: {fileID: 1884826601}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!1 &200063981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1645529245682672603, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+  m_PrefabInstance: {fileID: 1373435313}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &200063982 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+  m_PrefabInstance: {fileID: 1373435313}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &200063983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200063981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abed46f934de43148a04ecc3f9b9384a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSoundPlayer
+  buttonSound: {fileID: 8300000, guid: cf6c0e7fbef9449c98a0cdb5ea0c4d9f, type: 3}
 --- !u!1001 &200633767
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4172,7 +4195,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 136540776093551461, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 428673538348125582, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4220,11 +4243,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 783535456719804539, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 783535456719804539, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1049793485632296939, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
@@ -4264,19 +4287,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2252109593129638877, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2252109593129638877, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2252109593129638877, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 2526972960290437079, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 2764880503874319738, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
@@ -4448,7 +4471,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5358393054962552702, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5793865857203587137, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
@@ -4552,7 +4575,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7794302798948891168, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7794964610075994911, guid: 09254468e7e984144941f7f459290abe, type: 3}
       propertyPath: m_Mesh
@@ -4584,6 +4607,9 @@ PrefabInstance:
     - {fileID: 3973740082161643889, guid: 09254468e7e984144941f7f459290abe, type: 3}
     - {fileID: 2738230494171978649, guid: 09254468e7e984144941f7f459290abe, type: 3}
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 622844089366747864, guid: 09254468e7e984144941f7f459290abe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 200063982}
     - targetCorrespondingSourceObject: {fileID: 3735416373785128090, guid: 09254468e7e984144941f7f459290abe, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1839185663}
@@ -5792,6 +5818,143 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1001 &1373435313
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1735592898}
+    m_Modifications:
+    - target: {fileID: -8262357451899795245, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: buttonSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 79e6baad2fd414b82a6d49ce1568d2e5, type: 3}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1405907662}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 200063983}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: KeyboardOverlayVisibilityToggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlayButtonSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TutorialController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001993428735693705, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ButtonSoundPlayer, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1645529245682672603, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_Name
+      value: KeyboardOverlayToggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6578243420132984068, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_text
+      value: Keys Overlay
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 318
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 62
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6862592452759997553, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5017397078199707510, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1645529245682672603, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 200063983}
+  m_SourcePrefab: {fileID: 100100000, guid: fd1372be8cc564a7caaa70813191dbe3, type: 3}
 --- !u!1001 &1386724900
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5975,10 +6138,10 @@ MonoBehaviour:
   currentStage: Kneading
   keyboardLetters: {fileID: 1884826600}
   dialogue:
-  - Hello Chef! I am your Head Chef. Today is your first day at Upper Crust Academy!
-    We have very high standards here, and we want to start you rolling down the right
-    path. Today's lesson starts with some simple breadmaking. In front of you lies
-    your dough. Bask in its beauty.
+  - Hello Chef! I am your Head Chef Breadley. Today is your first day at Upper Crust
+    Academy! We have very high standards here, and we want to start you rolling down
+    the right path. Today's lesson starts with some simple breadmaking. In front
+    of you lies your dough. Bask in its beauty.
   - The keys are what you'll be using for the kneading. Hold space bar, and gently
     roll you hands over the keys.
   - To spin your dough, use the left and right shift keys.
@@ -7003,6 +7166,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4731808174531234, guid: 4af663313fdc5d04889a6710948329c3, type: 3}
   m_PrefabInstance: {fileID: 1721363046}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1735592898 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 622844089366747864, guid: 09254468e7e984144941f7f459290abe, type: 3}
+  m_PrefabInstance: {fileID: 944767770}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1757656726 stripped
 GameObject:
