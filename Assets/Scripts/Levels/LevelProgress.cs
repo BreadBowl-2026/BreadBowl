@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace BreadBowl.Levels
 {
@@ -6,6 +7,8 @@ namespace BreadBowl.Levels
     {
         private const string FewestAttemptsKey = "fewestAttempts.";
         private const string ClearedWithKey = "clearedWith.";
+
+        private static readonly string[] BreadShapes = { "Sourdough", "Baguette" };
 
         public static bool IsCompleted(string sceneName)
         {
@@ -37,29 +40,26 @@ namespace BreadBowl.Levels
             PlayerPrefs.Save();
         }
 
-        private static string ShapeKey(string sceneName, BreadShape shape)
+        public static void RemoveCompletion(string sceneName)
         {
-            return ClearedWithKey + sceneName + "." + shape.name;
-        }
+            string fewestClearKey = FewestAttemptsKey + sceneName;
+            string clearWithKeyPrefix = ClearedWithKey + sceneName;
 
-        public static void SetCompleted(string sceneName, bool completed)
-        {
-            string key = FewestAttemptsKey + sceneName;
+            PlayerPrefs.DeleteKey(fewestClearKey);
 
-            if (completed)
+            // for now, unsing strings not BreadShape, to delete key
+            foreach (string shape in BreadShapes)
             {
-               
-                if (!PlayerPrefs.HasKey(key))
-                {
-                    PlayerPrefs.SetInt(key, 1);
-                }
-            }
-            else
-            {
+                string key = clearWithKeyPrefix + "." + shape;
                 PlayerPrefs.DeleteKey(key);
             }
 
             PlayerPrefs.Save();
+        }
+
+        private static string ShapeKey(string sceneName, BreadShape shape)
+        {
+            return ClearedWithKey + sceneName + "." + shape.name;
         }
     }
 }

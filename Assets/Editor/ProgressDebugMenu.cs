@@ -14,18 +14,27 @@ public static class ProgressDebugMenu
 
     private static void SetAll(bool completed)
     {
-        var levels = GameController.GetLevelNames();
-        if (levels.Count != GameController.LevelCount)
+        var levelNames = GameController.GetLevelNames();
+        if (levelNames.Count != GameController.LevelCount)
         {
-            Debug.LogWarning($"Found {levels.Count} levels; expected {GameController.LevelCount}. No progress was changed.");
+            Debug.LogWarning($"Found {levelNames.Count} levels; " +
+                "expected {GameController.LevelCount}. No progress was changed.");
             return;
         }
+        
+        if (completed)
+        {
+            foreach (string levelName in levelNames)
+                LevelProgress.RecordCompletion(levelName, 100, null);
+        }
+        else
+        {
+            foreach (string levelName in levelNames)
+                LevelProgress.RemoveCompletion(levelName);
+            GameController.ResetCredits();
+        }
 
-        foreach (string name in levels)
-            LevelProgress.SetCompleted(name, completed);
-
-        if (!completed) GameController.ResetCredits();
-        Debug.Log($"Set {levels.Count} levels to completed = {completed}");
+        Debug.Log($"Set {levelNames.Count} levels to completed = {completed}");
     }
 }
 #endif

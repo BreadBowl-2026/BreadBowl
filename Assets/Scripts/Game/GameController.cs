@@ -9,18 +9,23 @@ namespace BreadBowl
 {
     public class GameController : MonoBehaviour
     {
+        public static GameController Instance { get; private set; }
+
+        // for end_credits -----
         public const int LevelCount = 13;
-        private const string MainMenuScene = "MainMenu";
+        private const string MainMenuScene = "MainMenu"; //except this
         private const string CreditsScene = "end_credits";
-        private const string CreditsKey = "creditsShown";
+
         private static readonly HashSet<string> NonLevelScenes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             MainMenuScene, "LevelSelect", "Tutorial", CreditsScene
         };
-
-        public static GameController Instance { get; private set; }
         private HashSet<string> levels;
+
+        private const string CreditsKey = "creditsShown";
         private bool warnedAboutCredits;
+        // ---------------------
+
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void CreateInstance()
@@ -38,12 +43,15 @@ namespace BreadBowl
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            levels = GetLevelNames();
 
+            // for end_credits -----
+            levels = GetLevelNames();
             if (levels.Count != LevelCount)
-                Debug.LogWarning($"Found {levels.Count} levels; expected {LevelCount}. Check Build Scenes: {string.Join(", ", levels)}", this);
+                Debug.LogWarning($"Found {levels.Count} levels; expected {LevelCount}. " +
+                    $"Check Build Scenes: {string.Join(", ", levels)}", this);
         }
 
+        // for end_credits -----
         public static HashSet<string> GetLevelNames()
         {
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -56,14 +64,16 @@ namespace BreadBowl
             return names;
         }
 
+        // for end_credits -----
         public static void ResetCredits()
         {
             PlayerPrefs.DeleteKey(CreditsKey);
             PlayerPrefs.Save();
         }
 
-        private void Update() => TryShowCredits();
+        //private void Update() => TryShowCredits();
 
+        // for end_credits -----
         private bool TryShowCredits()
         {
             if (levels.Count != LevelCount) return false;

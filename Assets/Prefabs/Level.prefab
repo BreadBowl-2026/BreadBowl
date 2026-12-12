@@ -3138,6 +3138,10 @@ PrefabInstance:
       propertyPath: cameraRig
       value: 
       objectReference: {fileID: 3190698237000937183}
+    - target: {fileID: 6192544085561497952, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6463201454990983997, guid: 8f5543d8c381b28459cf59a17ce78103, type: 3}
       propertyPath: m_fontAsset
       value: 
