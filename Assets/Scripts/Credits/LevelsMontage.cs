@@ -9,7 +9,7 @@ public class LevelsMontage : MonoBehaviour
     [SerializeField] private Sprite[] levelImages;
 
     [Header("Timing")]
-    [SerializeField] private float imageInterval = 1f;
+    [SerializeField] private float imageInterval = 0.94f;
 
     [Header("Panels")]
     [SerializeField] private GameObject montagePanel;
@@ -17,10 +17,6 @@ public class LevelsMontage : MonoBehaviour
 
     public IEnumerator PlayMontage()
     {
-        Debug.Log("Start montage fr: " + Time.time);
-
-        montagePanel.SetActive(true);
-
         for (int i = 0; i < levelImages.Length; i++)
         {
             levelImage.sprite = levelImages[i];

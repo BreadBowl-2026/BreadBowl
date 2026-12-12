@@ -1,18 +1,23 @@
 using UnityEngine;
 using System.Collections;
+using System.Diagnostics;
 
 public class EndCreditController : MonoBehaviour
 {
+    [Header("Components")]
     [SerializeField] private LevelsMontage levelsMontage;
     [SerializeField] private RollingCredits rollingCredits;
 
     [Header("Audio")]
     [SerializeField] private AudioClip creditSong;
     [SerializeField] private float songVolume = 1f;
+    [SerializeField] private float timeBeforeCredits = 2f;
 
-    
+    private Stopwatch stopWatch;
+
     void Awake()
     {
+        stopWatch = Stopwatch.StartNew();
         PlayEnding();
     }
 
@@ -24,23 +29,30 @@ public class EndCreditController : MonoBehaviour
 
     private IEnumerator EndingRoutine()
     {
-        //// Stage 1: Prepare credits and wait for Canvas.
-        //rollingCredits.PrepareCredits();
-        
-        //yield return null;
+        // wait until frame is available
+        yield return new WaitForEndOfFrame();
 
-        // Stage 2: Play all 13 level images.
+        //// Step 1: Play song
+        LogTime("Music starting");
         if (AudioManager.Instance != null)
         {
-            Debug.Log("Music starts: " + Time.time);
             AudioManager.Instance.PlayMusic(creditSong, songVolume);
         }
 
-        Debug.Log("Starting montage: " + Time.time);
+        //// Step 2: Play all 13 level images.
+        LogTime("Montage starting");
         yield return StartCoroutine(levelsMontage.PlayMontage());
+        yield return new WaitForSeconds(timeBeforeCredits);
 
-        // Stage 3: Start rolling credits.
-        Debug.Log("Starting credits: " + Time.time);
+        // Step 3: Start rolling credits.
+        LogTime("Credits starting");
         rollingCredits.StartCredits();   
+    }
+
+    private void LogTime(string message)
+    {
+        UnityEngine.Debug.Log(
+            $"{message} | Realtime: {stopWatch.Elapsed.TotalSeconds:F3}s"
+        );
     }
 }
