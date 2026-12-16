@@ -360,6 +360,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Anhad
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"You''re bun-believable!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -440,6 +444,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 9f8ca89a65a3c5a4094bf0d39d7d7b02, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Anhad Sodhi
@@ -1022,6 +1030,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kevin
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"Get that bread king/queen!!!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1102,6 +1114,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 8604710ef746f184ab3646631135bd65, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Kevin Tran
@@ -1561,6 +1577,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sarah
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"You kneaded, you baked, you rolled to victory! Thanks for rolling
+        with us."'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1641,6 +1662,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: c2fe8582f34638446b3be3136df35ad9, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Sarah Makkar
@@ -1671,6 +1696,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hoa
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"Sanity intact after hours of wet dough noises!"
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1751,6 +1782,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 8bc7e4e4e9679ed49964ae773a130381, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Thai Hoa Nguyen
@@ -1781,6 +1816,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bryson
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"Truly an upper crust performance!"
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1861,6 +1902,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 846dc4346b0698e4aaac0074fe8be107, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Bryson Lindy
@@ -2537,6 +2582,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Nicole
       objectReference: {fileID: 0}
+    - target: {fileID: 2872650621102834508, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_text
+      value: '"You''re the Breadwinner!"'
+      objectReference: {fileID: 0}
     - target: {fileID: 3291535624456090609, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2617,6 +2666,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6557441565999019279, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: f270e4a1adc94654690d62b5468eb96a, type: 3}
     - target: {fileID: 6929825859593175917, guid: 84b6cc013b9856c4c8e63593b9e68275, type: 3}
       propertyPath: m_text
       value: Nicole Hsu
