@@ -1,67 +1,105 @@
-Music
+---------- Music ----------
 
-Tutorial
-"Winner Winner!"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+0. Tutorial: "Winner Winner!" - Kevin MacLeod
 
-Loaf At First Strike:
-"Fast Talkin"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+1. Loaf At First Strike: "Fast Talkin" - Kevin MacLeod
 
-Knead For Speed
-"Jazz Brunch" 
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
- 
-DoughbleTrouble
-"Fretless"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+2. Knead For Speed: "Jazz Brunch" - Kevin MacLeod
 
-Bread Pitt
-"Crossing the Chasm"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+3. Jumping The Bun: "Comic Comical Circus Clown Music" - andriih
 
-Bready Or Not
-"Fun in a Bottle"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/ 
+4. Stararchery: "Medieval Happy Music" - Tunetank
 
-Dough Not Enter
-"The Show Must Be Go"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+5. Doughble Trouble: "Fretless" - Kevin MacLeod
 
-Plunko
-"Exit the Premises"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+6. Rolling In Dough: "Funk Game Loop" - Kevin MacLeod
 
-Rise to the Occasion
-"The Lift"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+7. Bread Pit: "Crossing the Chasm" - Kevin MacLeod
 
-Steam Buns
-"Killers"
-Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0
-http://creativecommons.org/licenses/by/4.0/
+8. Bready Or Not: "Fun in a Bottle" - Kevin MacLeod
 
-Curling Scones
+9. Dough Not Enter: "The Show Must Be Go" - Kevin MacLeod
+
+10. Plunko: "Exit the Premises" - Kevin MacLeod
+
+11. Rise To The Occasion: "The Lift" - Kevin MacLeod
+
+12. Steam Buns: "Killers" - Kevin MacLeod
+
+13. Curling Scones: "Raving Energy" - Kevin MacLeod
+
+
+"Winner Winner!", "Fast Talkin", "Jazz Brunch", "Fretless", "Funk Game Loop", "Crossing the Chasm", 
+"Fun in a Bottle", "The Show Must Be Go", "Exit the Premises", "The Lift", "Killers", 
 "Raving Energy"
 Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0
 http://creativecommons.org/licenses/by/4.0/
+
+"Comic Comical Circus Clown Music" - andriih (pixabay.com)
+
+"Medieval Happy Music" - Tunetank (pixabay.com)
+
+
+---------- SFX ----------
+
+Bow Release (Bow and Arrow) 4 - Ali_6868 (Freesound) / freesound_community (pixabay)
+
+Close Contact - Rogue Waves (assetstore.unity)
+
+Cookies Are Ready! - Angry_Bear / freesound_community (pixabay)
+
+Cardboard D - avreference / freesound_community (pixabay)
+
+Dough kneading sound - homemade617 (youtube)
+
+drop thunk - Reitanna (Freesound) / freesound_community (pixabay)
+
+Doors Small Sound Pack - Sound Works 12 (assetstore.unity)
+
+FREE Casual Game SFX Pack - Dustyroom (assetstore.unity)
+
+Free Sound FX Collection - SoundBits (assetstore.unity)
+
+Kitchen Audio Pack (essential) - EG Interactive Audio (assetstore.unity)
+
+Power Up Sparkle 1 - floraphonic (pixabay)
+
+Single bowling pin knock - Rvgerxini / freesound_community (pixabay)
+
+Steel Blade Slice 2 - floraphonic (pixabay)
+
+Sword Blade Slicing Flesh - Universfield (pixabay)
+
+Thud Sound Effect - DRAGON-STUDIO
+
+8-Bit Power Up - Chisper (pixabay)
+
+
+---------- Assets ----------
+
+Cozy Lowpoly Baking - Fabled Rose
+
+School assets - A.R.S|T.
+
+Bakery & Bread - Low Poly - Cozy Toy Town - Free Sampler - Cozy Toy Town
+
+League Night Bowling Alley Props - The SideQuest Shop
+
+Environment Track Lowpoly: Cartoon Props Mobile Free - BE DRILL ENTER
+
+Toy Car Kit - Kenney
+
+Low Poly Skies - 
+
+Low Poly Circus Pack - reodesuxz (itch.io)
+
+Archery Target - Glowing Rifts 
+
+Ultimate Low Poly Dungeon - Broken Vector
+
+Stadium low poly plus textures Free low-poly 3D model - danielelorenzi23
+
+Demo City By Versatile Studio (Mobile Friendly) - Versatile Studio
+
+Dine & Dash FREE - Retro American Diner Exterior with Neon and Parking Lot - RetroStyle Games
