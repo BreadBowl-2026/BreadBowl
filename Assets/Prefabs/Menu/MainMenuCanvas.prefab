@@ -524,8 +524,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: The Bread Bowl
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 116e81e708dd46547acf8e936b597194, type: 2}
+  m_sharedMaterial: {fileID: -5770058671706909854, guid: 116e81e708dd46547acf8e936b597194, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -549,7 +549,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 91
+  m_fontSize: 85
   m_fontSizeBase: 91
   m_fontWeight: 700
   m_enableAutoSizing: 1
@@ -661,8 +661,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Look at that bread roll!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 116e81e708dd46547acf8e936b597194, type: 2}
+  m_sharedMaterial: {fileID: -5770058671706909854, guid: 116e81e708dd46547acf8e936b597194, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1441,8 +1441,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MAIN MENU
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 116e81e708dd46547acf8e936b597194, type: 2}
+  m_sharedMaterial: {fileID: -5770058671706909854, guid: 116e81e708dd46547acf8e936b597194, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
