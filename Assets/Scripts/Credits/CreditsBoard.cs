@@ -23,32 +23,38 @@ namespace BreadBowl
         [SerializeField] private TMP_Text creditsAssetLeftText;
         [SerializeField] private TMP_Text creditsAssetRightText;
 
+
         private void Start()
         {
             if (creditsTeamLeftFile != null && creditsTeamRightFile != null &&
-                creditsMusicLeftFile != null && creditsMusicRightFile != null &&
-                creditsSfxLeftFile != null && creditsSfxRightFile != null &&
-                creditsAssetLeftFile != null && creditsAssetRightFile != null &&
-
-                creditsTeamLeftText != null && creditsTeamRightText != null &&
-                creditsMusicLeftText != null && creditsMusicRightText != null &&
-                creditsSfxLeftText != null && creditsSfxRightText != null &&
-                creditsAssetLeftText != null && creditsAssetRightText != null 
-                )
+                creditsTeamLeftText != null && creditsTeamRightText != null)
             {
-                creditsTeamLeftText.text =  creditsTeamLeftFile.text;
+                creditsTeamLeftText.text = creditsTeamLeftFile.text;
                 creditsTeamRightText.text = creditsTeamRightFile.text;
+            }
 
+            if (creditsMusicLeftFile != null && creditsMusicRightFile != null &&
+                creditsMusicLeftText != null && creditsMusicRightText != null)
+            {
                 creditsMusicLeftText.text = creditsMusicLeftFile.text;
                 creditsMusicRightText.text = creditsMusicRightFile.text;
+            }
 
+            if (creditsSfxLeftFile != null && creditsSfxRightFile != null &&
+                creditsSfxLeftText != null && creditsSfxRightText != null)
+            {
                 creditsSfxLeftText.text = creditsSfxLeftFile.text;
                 creditsSfxRightText.text = creditsSfxRightFile.text;
+            }
 
+            if (creditsAssetLeftFile != null && creditsAssetRightFile != null &&
+                creditsAssetLeftText != null && creditsAssetRightText != null)
+            {
                 creditsAssetLeftText.text = creditsAssetLeftFile.text;
                 creditsAssetRightText.text = creditsAssetRightFile.text;
             }
         }
+
 
         public void OpenCreditsBoard()
         {
