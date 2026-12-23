@@ -1,10 +1,10 @@
 Creative Director
 	0. Tutorial
 	3. Jumping The Bun
-	13. Curving Scones
+	13. Curling Scones
 
 Scene Director
-	4. Stararchery
+	4. Starchery
 
 DevOps
 	1. Loaf At First Strike
