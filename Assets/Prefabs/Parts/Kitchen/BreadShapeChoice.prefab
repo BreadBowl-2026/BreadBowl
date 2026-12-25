@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Sourdough
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 116e81e708dd46547acf8e936b597194, type: 2}
+  m_sharedMaterial: {fileID: -5770058671706909854, guid: 116e81e708dd46547acf8e936b597194, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -294,6 +294,7 @@ MonoBehaviour:
   liftHeight: 0.1
   selectedColor: {r: 1, g: 1, b: 1, a: 1}
   unselectedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  choiceAudioSource: {fileID: 0}
   selectedSound: {fileID: 8300000, guid: 9767b833f9d16fc499e305607ad02f5f, type: 3}
 --- !u!82 &925012451742630373
 AudioSource:
