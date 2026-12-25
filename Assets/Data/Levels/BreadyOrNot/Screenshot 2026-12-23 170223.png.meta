@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 645f5707e4a8fc14e90b1168fde4d028
+guid: 6f42f864a858dd84a97778cc8c94e0c6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8289079282664095342
-    second: BreadyOrNot_SS_0
+      213: 7425385039135840698
+    second: Screenshot 2026-12-23 170223_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -97,19 +97,6 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -126,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BreadyOrNot_SS_0
+      name: Screenshot 2026-12-23 170223_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1915
-        height: 1075
+        width: 885
+        height: 497
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6e3e3ea0b9b80370800000000000000
-      internalID: 8289079282664095342
+      spriteID: ab9113a0a544c0760800000000000000
+      internalID: 7425385039135840698
       vertices: []
       indices: 
       edges: []
@@ -161,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BreadyOrNot_SS_0: 8289079282664095342
+      Screenshot 2026-12-23 170223_0: 7425385039135840698
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

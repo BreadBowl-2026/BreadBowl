@@ -1593,6 +1593,7 @@ MonoBehaviour:
   completeMessage: Level Complete
   settleSpeed: 0.1
   settleTime: 1
+  settleOnHorizontalAndAngularMotion: 0
   maxRollTime: 15
   fallDepth: 10
   stages: []
