@@ -139,8 +139,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Finish Kneading
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 116e81e708dd46547acf8e936b597194, type: 2}
+  m_sharedMaterial: {fileID: -5770058671706909854, guid: 116e81e708dd46547acf8e936b597194, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -386,6 +386,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc9f53de2af164527b6388deb6579494, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoughButtonSquish
+  pressedScale: {x: 1.04, y: 0.82}
+  reboundScale: {x: 0.98, y: 1.08}
+  pressDuration: 0.06
+  reboundDuration: 0.09
+  settleDuration: 0.16
 --- !u!1 &3813218689888727647
 GameObject:
   m_ObjectHideFlags: 0
