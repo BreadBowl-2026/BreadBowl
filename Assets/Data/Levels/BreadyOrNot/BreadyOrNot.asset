@@ -16,4 +16,4 @@ MonoBehaviour:
   sceneName: BreadyOrNot
   description: Bready or not, here they come! The pins ride a platform up and down,
     so time your roll and strike them all.
-  screenshot: {fileID: 8289079282664095342, guid: 645f5707e4a8fc14e90b1168fde4d028, type: 3}
+  screenshot: {fileID: 7425385039135840698, guid: 6f42f864a858dd84a97778cc8c94e0c6, type: 3}
