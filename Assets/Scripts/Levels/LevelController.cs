@@ -29,6 +29,8 @@ namespace BreadBowl.Levels
         [Header("Roll")]
         [SerializeField] private float settleSpeed = 0.1f;
         [SerializeField] private float settleTime = 1f;
+        [Tooltip("Ignore vertical speed and require horizontal and angular speed to settle.")]
+        [SerializeField] private bool settleOnHorizontalAndAngularMotion = false;
         [SerializeField] private float maxRollTime = 15f;
         [SerializeField] private float fallDepth = 10f;
 
@@ -263,7 +265,11 @@ namespace BreadBowl.Levels
                     !HasFallen(loaf) 
             ){
                 elapsed += Time.deltaTime;
-                stillTime = loaf.Body.linearVelocity.magnitude < settleSpeed
+                bool isSettled = settleOnHorizontalAndAngularMotion
+                    ? Vector3.ProjectOnPlane(loaf.Body.linearVelocity, Vector3.up).magnitude < settleSpeed &&
+                        loaf.Body.angularVelocity.magnitude < settleSpeed
+                    : loaf.Body.linearVelocity.magnitude < settleSpeed;
+                stillTime = isSettled
                     ? stillTime + Time.deltaTime
                     : 0f;
 
